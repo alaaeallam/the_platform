@@ -10,7 +10,11 @@ function load(key, url, pick) {
   if (!cache.has(key)) {
     const p = fetch(url)
       .then((r) => r.json())
-      .then(pick)
+      .then((d) => {
+        // don't cache a failed response — let the next mount retry
+        if (!d?.success) throw new Error(d?.error || "request failed");
+        return pick(d);
+      })
       .catch((err) => {
         console.error(`Failed to load ${key}`, err);
         cache.delete(key);

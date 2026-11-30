@@ -1,5 +1,7 @@
 import dbConnect from "@/utils/dbConnect";
 import Category from "@/models/Category";
+// registers the model used by .populate("filterAttributes") on cold starts
+import "@/models/Attribute";
 import { NextResponse } from "next/server";
 import  mongoose from "mongoose"
 // Helper function to get category depth (0 = root, 1 = subcategory, 2 = child, 3+ = blocked)

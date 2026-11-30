@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/utils/dbConnect";
 import Category from "@/models/Category";
+// registers the model used by .populate("filterAttributes") on cold starts
+import "@/models/Attribute";
 
 // GET all categories
 export async function GET() {

@@ -373,8 +373,8 @@ if (passwordless.length) {
   const admins = passwordless.filter((p) => p.role === "admin").length;
   warn(
     `${passwordless.length} of ${legacy.users.length} users signed up with Google and have no password ` +
-      `(${admins} admin${admins === 1 ? "" : "s"}). The new store only has email + password sign-in, so they ` +
-      `can't log in until Google sign-in is added or their passwords are reset.`,
+      `(${admins} admin${admins === 1 ? "" : "s"}). They sign in with "Continue with Google" (matched by email); ` +
+      `Google sign-in needs GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET to be set.`,
   );
 }
 
