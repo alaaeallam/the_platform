@@ -26,7 +26,7 @@ export default function CommissionBand() {
           alignItems: "center",
         }}
       >
-        <Box sx={{ flex: "1 1 420px", minWidth: 0, width: "100%", display: "flex", gap: "16px", height: { xs: 280, md: 480 } }}>
+        <Box sx={{ flex: { xs: "0 0 auto", md: "1 1 420px" }, minWidth: 0, width: "100%", display: "flex", gap: "16px", height: { xs: 280, md: 480 } }}>
           <Box sx={{ flex: 1, border: `3px solid ${c.bg}`, overflow: "hidden", ...ui.arch }}>
             <Box component="img" src="/images/berwaz/woman.jpg" alt="Detail of a painted woman's face with violet eyeshadow and pink cheeks" sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
           </Box>
@@ -35,7 +35,7 @@ export default function CommissionBand() {
           </Box>
         </Box>
 
-        <Box sx={{ flex: "1 1 460px", minWidth: 0, display: "flex", flexDirection: "column", gap: { xs: "20px", md: "28px" } }}>
+        <Box sx={{ flex: { xs: "0 0 auto", md: "1 1 460px" }, minWidth: 0, display: "flex", flexDirection: "column", gap: { xs: "20px", md: "28px" } }}>
           <Box component="p" sx={{ ...ui.eyebrow, color: c.yellow }}>{bz.commissionEyebrow}</Box>
           <Box component="h2" sx={{ ...ui.h2, fontSize: { xs: 40, md: 64 } }}>{bz.commissionTitle}</Box>
           <Box component="p" sx={{ m: 0, fontSize: { xs: 16, md: 18 }, lineHeight: 1.6, color: c.onDark }}>{bz.commissionBody}</Box>

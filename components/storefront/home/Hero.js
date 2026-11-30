@@ -38,7 +38,7 @@ export default function Hero() {
       }}
     >
       {/* Copy */}
-      <Box sx={{ flex: "1 1 440px", minWidth: 0, width: "100%", display: "flex", flexDirection: "column", gap: { xs: "20px", md: "28px" } }}>
+      <Box sx={{ flex: { xs: "0 0 auto", md: "1 1 440px" }, minWidth: 0, width: "100%", display: "flex", flexDirection: "column", gap: { xs: "20px", md: "28px" } }}>
         <Box component="p" sx={ui.eyebrow}>{eyebrow}</Box>
         <Box
           component="h1"
@@ -103,7 +103,7 @@ export default function Hero() {
       {/* Framed artwork */}
       <Box
         sx={{
-          flex: "1 1 480px",
+          flex: { xs: "0 0 auto", md: "1 1 480px" },
           minWidth: 0,
           width: "100%",
           position: "relative",

@@ -24,6 +24,8 @@ export default function Occasions() {
         sx={{
           display: "grid",
           gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(auto-fill, minmax(180px, 1fr))" },
+          // phones: an odd last tile spans the row instead of leaving an empty black cell
+          "& > a:last-of-type:nth-of-type(odd)": { gridColumn: { xs: "1 / -1", md: "auto" } },
           gap: "3px",
           background: c.ink,
           border: `3px solid ${c.ink}`,

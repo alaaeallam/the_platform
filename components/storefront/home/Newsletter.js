@@ -40,11 +40,11 @@ export default function Newsletter() {
         justifyContent: "space-between",
       }}
     >
-      <Box sx={{ flex: "1 1 420px", minWidth: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
+      <Box sx={{ flex: { xs: "0 0 auto", md: "1 1 420px" }, minWidth: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
         <Box component="h2" sx={{ m: 0, fontFamily: displayFont, fontWeight: 400, fontSize: { xs: 36, md: 48 }, lineHeight: 1 }}>{bz.newsTitle}</Box>
         <Box component="p" sx={{ m: 0, fontSize: 17, color: c.body, lineHeight: 1.6 }}>{bz.newsBody}</Box>
       </Box>
-      <Box component="form" onSubmit={submit} sx={{ flex: "1 1 460px", minWidth: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
+      <Box component="form" onSubmit={submit} sx={{ flex: { xs: "0 0 auto", md: "1 1 460px" }, minWidth: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
         <Box component="label" htmlFor="bz-email" sx={{ fontSize: 14, fontWeight: 700 }}>{bz.newsLabel}</Box>
         <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, border: { sm: `2px solid ${c.ink}` }, background: { sm: c.white }, gap: { xs: "10px", sm: 0 } }}>
           <Box

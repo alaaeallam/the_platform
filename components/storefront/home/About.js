@@ -24,7 +24,7 @@ export default function About() {
       >
         <Box
           sx={{
-            flex: "1 1 380px",
+            flex: { xs: "0 0 auto", md: "1 1 380px" },
             width: "100%",
             maxWidth: 460,
             aspectRatio: "4 / 5",
@@ -38,7 +38,7 @@ export default function About() {
         >
           <Box component="img" src="/images/berwaz/emblem.jpg" alt="Berwaz by Rania Maged" sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         </Box>
-        <Box sx={{ flex: "1 1 480px", minWidth: 0, display: "flex", flexDirection: "column", gap: "24px" }}>
+        <Box sx={{ flex: { xs: "0 0 auto", md: "1 1 480px" }, minWidth: 0, display: "flex", flexDirection: "column", gap: "24px" }}>
           <Box component="p" sx={ui.eyebrow}>{bz.aboutEyebrow}</Box>
           <Box component="h2" sx={ui.h2}>{bz.aboutName}</Box>
           <Box component="p" sx={{ m: 0, fontFamily: displayFont, fontStyle: "italic", fontSize: { xs: 24, md: 30 }, lineHeight: 1.3, color: c.rust }}>
