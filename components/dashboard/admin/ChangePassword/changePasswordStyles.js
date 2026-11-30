@@ -2,7 +2,7 @@ export const changePasswordStyles = {
   wrapper: {
     width: "100%",
     p: { xs: 2, sm: 3 },
-    bgcolor: "#F7FBFF",
+    bgcolor: "#FBF8F2",
     mx: "auto",
     maxWidth: 600,
     fontFamily: "Inter, Roboto, Arial, sans-serif",
@@ -26,7 +26,7 @@ export const changePasswordStyles = {
 
   infoBox: {
     fontSize: "12px",
-    color: "#6B7280",
+    color: "#5B524A",
     mb: 2,
   },
 
@@ -38,15 +38,15 @@ export const changePasswordStyles = {
 
   strengthBarBg: {
     height: 8,
-    borderRadius: 10,
-    bgcolor: "#e5e7eb",
+    borderRadius: 0,
+    bgcolor: "#D9D1C4",
     overflow: "hidden",
   },
 
   strengthBarFill: (width, gradient) => ({
     height: "100%",
     width: width,
-    borderRadius: 10,
+    borderRadius: 0,
     background: gradient,
     transition: "all 0.4s ease",
     boxShadow: `0 0 10px ${gradient}`, // 🔥 glow

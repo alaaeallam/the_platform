@@ -2,7 +2,7 @@ export const profileUpdateStyles = {
   wrapper: {
     width: "100%",
     p: { xs: 2, sm: 3 },
-    bgcolor: "#F7FBFF",
+    bgcolor: "#FBF8F2",
     mx: "auto",
     maxWidth: 600,
     fontFamily: "Inter, Roboto, Arial, sans-serif",
@@ -35,12 +35,12 @@ export const profileUpdateStyles = {
     fontSize: "13px",
     fontWeight: 600,
     color: "#fff",
-    bgcolor: "#f17006",
-    borderRadius: "6px",
+    bgcolor: "#17130F",
+    borderRadius: 0,
     cursor: "pointer",
     transition: "0.3s",
     "&:hover": {
-      bgcolor: "#ef8605",
+      bgcolor: "#17130F",
     },
   },
 

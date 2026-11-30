@@ -1,7 +1,7 @@
 // const styles = {
 //   wrapper: {
-//     border: "1px solid #e5e7eb",
-//     borderRadius: "8px",
+//     border: "1px solid #D9D1C4",
+//     borderRadius: 0,
 //     overflow: "hidden",
 //   },
 
@@ -10,11 +10,11 @@
 //     alignItems: "center",
 //     justifyContent: "space-between",
 //     padding: "10px 12px",
-//     borderBottom: "1px solid #e5e7eb",
+//     borderBottom: "1px solid #D9D1C4",
 //     backgroundColor: "#fff",
 
 //     "&:hover": {
-//       backgroundColor: "#f9fafb",
+//       backgroundColor: "#FBF8F2",
 //     },
 //   },
 
@@ -27,18 +27,18 @@
 //   dragIcon: {
 //     width: "28px",
 //     height: "28px",
-//     border: "1px solid #e5e7eb",
-//     borderRadius: "6px",
+//     border: "1px solid #D9D1C4",
+//     borderRadius: 0,
 //     display: "flex",
 //     alignItems: "center",
 //     justifyContent: "center",
-//     color: "#6b7280",
+//     color: "#5B524A",
 //     backgroundColor: "#fff",
 //   },
 
 //   folderIcon: {
 //     fontSize: "18px",
-//     color: "#6b7280",
+//     color: "#5B524A",
 //   },
 
 //   name: {
@@ -56,12 +56,12 @@
 
 //   child: {
 //     paddingLeft: "28px",
-//     borderLeft: "1px dashed #e5e7eb",
+//     borderLeft: "1px dashed #D9D1C4",
 //   },
 
 // dropIndicator: {
 //   height: "2px",
-//   backgroundColor: "#2563eb",
+//   backgroundColor: "#1C93A0",
 //   margin: "0 12px",
 //   borderRadius: "2px",
 // },
@@ -73,7 +73,7 @@
 
 //   dropLine: {
 //   height: "2px",
-//   backgroundColor: "#2563eb",
+//   backgroundColor: "#1C93A0",
 //   position: "absolute",
 //   left: "12px",
 //   right: "12px",
@@ -83,8 +83,8 @@
 // dragOverlay: {
 //   padding: "10px 12px",
 //   background: "#fff",
-//   border: "1px solid #e5e7eb",
-//   borderRadius: "6px",
+//   border: "1px solid #D9D1C4",
+//   borderRadius: 0,
 //   boxShadow: "0 10px 20px rgba(0,0,0,0.1)",
 // },
 
@@ -186,18 +186,18 @@ const styles = {
   },
   dropLine: {
     height: 2,
-    bgcolor: "#1976d2",
+    bgcolor: "#17130F",
     my: 0.5,
   },
   dragOverlay: {
     p: 1.5,
     bgcolor: "#fff",
-    border: "1px solid #1976d2",
+    border: "1px solid #17130F",
     borderRadius: 1,
     boxShadow: 3,
     fontSize: "0.9rem",
     fontWeight: 500,
-    color: "#1976d2",
+    color: "#17130F",
   },
 };
 

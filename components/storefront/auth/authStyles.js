@@ -1,7 +1,7 @@
 import { berwazColors } from "../theme";
 
 const displayFont =
-  "var(--font-instrument), var(--font-amiri), 'Instrument Serif', 'Amiri', serif";
+  "var(--font-instrument), 'Instrument Serif', serif";
 
 export const dialogPaperSx = {
   borderRadius: 0,

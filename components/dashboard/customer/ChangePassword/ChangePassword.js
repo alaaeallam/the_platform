@@ -90,7 +90,7 @@ const ChangePassword = () => {
       <DashboardHeader title={d.acct.password} />
 
       <Box sx={{ ...cardSx, maxWidth: 480 }}>
-        <Typography sx={{ fontSize: 12.5, fontWeight: 300, color: berwazColors.muted, marginBottom: "20px" }}>
+        <Typography sx={{ fontSize: 12.5, fontWeight: 400, color: berwazColors.muted, marginBottom: "20px" }}>
           Make sure your password is strong and secure.
         </Typography>
 

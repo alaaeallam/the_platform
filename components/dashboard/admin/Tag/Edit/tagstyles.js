@@ -37,13 +37,13 @@ const styles = {
       sm: "16px",
     },
     fontWeight: 600,
-    color: "#111827",
+    color: "#17130F",
   },
 
   card: {
     backgroundColor: "#ffffff",
-    border: "1px solid #e5e7eb",
-    borderRadius: "6px",
+    border: "1px solid #D9D1C4",
+    borderRadius: 0,
     padding: {
       xs: "12px",
       sm: "16px",

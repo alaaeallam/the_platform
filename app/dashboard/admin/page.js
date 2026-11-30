@@ -10,10 +10,10 @@ import DashboardHeader from "@/components/dashboard/customer/DashboardHeader";
 import StockAlert from "@/components/dashboard/admin/StockAlert";
 
 const STATUS_STYLE = {
-  pending: { bg: "#F3E3E4", fg: "#8C5A6E" },
-  processing: { bg: "#F6EEE4", fg: "#96683A" },
+  pending: { bg: "#F3EDE3", fg: "#8C5A6E" },
+  processing: { bg: "#F3EDE3", fg: "#B4561A" },
   shipped: { bg: "#EBF0EC", fg: "#4F6B58" },
-  delivered: { bg: "#F0EDE8", fg: "#5C4F49" },
+  delivered: { bg: "#F3EDE3", fg: "#3E3731" },
   cancelled: { bg: "#F2E7E9", fg: "#7A4C5F" },
 };
 
@@ -22,8 +22,8 @@ function StatCard({ label, value, delta, deltaColor }) {
     <Box
       sx={{
         border: `1px solid ${berwazColors.border}`,
-        borderRadius: "18px",
-        background: "#FFFDFC",
+        borderRadius: 0,
+        background: "#FFFFFF",
         padding: "18px 20px",
         display: "flex",
         flexDirection: "column",
@@ -45,7 +45,7 @@ function StatCard({ label, value, delta, deltaColor }) {
         {value}
       </Typography>
       {delta && (
-        <Typography sx={{ fontSize: 11.5, fontWeight: 300, color: deltaColor || berwazColors.muted }}>
+        <Typography sx={{ fontSize: 11.5, fontWeight: 400, color: deltaColor || berwazColors.muted }}>
           {delta}
         </Typography>
       )}
@@ -103,7 +103,7 @@ export default function AdminDashboardPage() {
           label={a.stats.pending}
           value={stats ? String(stats.pendingCount) : "—"}
           delta={a.statDelta.pending}
-          deltaColor="#96683A"
+          deltaColor="#B4561A"
         />
         <StatCard
           label={a.stats.low}
@@ -113,7 +113,7 @@ export default function AdminDashboardPage() {
       </Box>
 
       <Box sx={{ display: "grid", gap: "14px", gridTemplateColumns: { xs: "1fr", lg: "1.35fr 1fr" } }}>
-        <Box sx={{ border: `1px solid ${berwazColors.border}`, borderRadius: "18px", background: "#FFFDFC", padding: "20px", minWidth: 0 }}>
+        <Box sx={{ border: `2px solid ${berwazColors.ink}`, borderRadius: 0, background: "#FFFFFF", padding: "20px", minWidth: 0 }}>
           <Box sx={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "12px", marginBottom: "16px" }}>
             <Typography sx={{ fontFamily: "var(--font-instrument), 'Instrument Serif', serif", fontSize: 20, color: berwazColors.ink }}>
               {a.needsAction}
@@ -143,13 +143,13 @@ export default function AdminDashboardPage() {
                     alignItems: "center",
                     justifyContent: "space-between",
                     padding: "12px 0",
-                    borderTop: "1px solid #F6EEEA",
+                    borderTop: "1px solid #F3EDE3",
                     flexWrap: "wrap",
                   }}
                 >
                   <Box sx={{ minWidth: 0, display: "flex", flexDirection: "column", gap: "3px" }}>
                     <Typography sx={{ fontSize: 13.5, color: berwazColors.ink }}>{q.customer}</Typography>
-                    <Typography sx={{ fontSize: 11.5, fontWeight: 300, color: berwazColors.mutedAlt }}>
+                    <Typography sx={{ fontSize: 11.5, fontWeight: 400, color: berwazColors.mutedAlt }}>
                       {q.ref} {q.place ? `· ${q.place}` : ""}
                     </Typography>
                   </Box>
@@ -158,7 +158,7 @@ export default function AdminDashboardPage() {
                       sx={{
                         height: 26,
                         padding: "0 12px",
-                        borderRadius: "13px",
+                        borderRadius: 0,
                         background: st.bg,
                         color: st.fg,
                         fontSize: 11.5,
@@ -179,7 +179,7 @@ export default function AdminDashboardPage() {
           </Box>
         </Box>
 
-        <Box sx={{ border: `1px solid ${berwazColors.border}`, borderRadius: "18px", background: "#FFFDFC", padding: "20px", minWidth: 0 }}>
+        <Box sx={{ border: `2px solid ${berwazColors.ink}`, borderRadius: 0, background: "#FFFFFF", padding: "20px", minWidth: 0 }}>
           <Typography sx={{ fontFamily: "var(--font-instrument), 'Instrument Serif', serif", fontSize: 20, color: berwazColors.ink, marginBottom: "16px" }}>
             {a.topSellers}
           </Typography>
@@ -196,14 +196,14 @@ export default function AdminDashboardPage() {
                     width: 40,
                     height: 50,
                     flex: "0 0 auto",
-                    borderRadius: "9px",
-                    background: "repeating-linear-gradient(135deg, #E9DDD7 0 8px, #F4ECE8 8px 16px)",
+                    borderRadius: 0,
+                    background: "repeating-linear-gradient(135deg, #F3EDE3 0 8px, #F3EDE3 8px 16px)",
                   }}
                 />
                 <Box sx={{ flex: "1 1 auto", minWidth: 0, display: "flex", flexDirection: "column", gap: "4px" }}>
                   <Typography sx={{ fontSize: 13, color: berwazColors.ink }}>{p.name}</Typography>
                   <Box sx={{ height: 4, borderRadius: "2px", background: berwazColors.border, overflow: "hidden" }}>
-                    <Box sx={{ height: 4, borderRadius: "2px", background: "#C79BA9", width: `${p.barPct}%` }} />
+                    <Box sx={{ height: 4, borderRadius: "2px", background: "#17130F", width: `${p.barPct}%` }} />
                   </Box>
                 </Box>
                 <Typography sx={{ fontSize: 12, color: berwazColors.muted, whiteSpace: "nowrap" }}>

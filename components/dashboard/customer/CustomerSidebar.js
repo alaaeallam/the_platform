@@ -143,7 +143,7 @@ function SidebarContent({ onNavigate }) {
             gap: "10px",
             height: 44,
             padding: "0 14px",
-            borderRadius: "12px",
+            borderRadius: 0,
             color: berwazColors.mutedDark,
             fontSize: 13.5,
             fontFamily: "inherit",
@@ -211,18 +211,18 @@ function SidebarContent({ onNavigate }) {
       </Box>
 
       <Box sx={{ marginTop: "auto", padding: "28px 26px 0" }}>
-        <Box sx={{ borderRadius: "16px", background: berwazColors.blush, padding: "16px 18px" }}>
+        <Box sx={{ borderRadius: 0, background: berwazColors.blush, padding: "16px 18px" }}>
           <Typography
             sx={{
               fontFamily: "var(--font-instrument), 'Instrument Serif', serif",
               fontSize: 17,
-              color: "#4A2E38",
+              color: "#17130F",
               marginBottom: "5px",
             }}
           >
             {d.helpTitle}
           </Typography>
-          <Typography sx={{ fontSize: 11.5, fontWeight: 300, color: "#7C5F69", lineHeight: 1.55, marginBottom: "13px" }}>
+          <Typography sx={{ fontSize: 11.5, fontWeight: 400, color: "#5B524A", lineHeight: 1.55, marginBottom: "13px" }}>
             {d.helpBody}
           </Typography>
           <Box
@@ -235,10 +235,10 @@ function SidebarContent({ onNavigate }) {
               alignItems: "center",
               height: 38,
               padding: "0 16px",
-              borderRadius: "19px",
+              borderRadius: 0,
               border: "1px solid #DDBFC5",
               background: "transparent",
-              color: "#4A2E38",
+              color: "#17130F",
               fontSize: 12,
               textDecoration: "none",
               whiteSpace: "nowrap",

@@ -20,8 +20,8 @@ function FieldCard({ label, children, sx }) {
     <Box
       sx={{
         border: `1px solid ${berwazColors.border}`,
-        borderRadius: "18px",
-        background: "#FFFDFC",
+        borderRadius: 0,
+        background: "#FFFFFF",
         padding: "20px 22px",
         display: "flex",
         flexDirection: "column",
@@ -59,7 +59,7 @@ function PillInput({ value, onChange, placeholder }) {
       sx={{
         boxSizing: "border-box",
         height: 44,
-        borderRadius: "14px",
+        borderRadius: 0,
         background: berwazColors.neutralSectionAlt,
         display: "flex",
         alignItems: "center",
@@ -89,7 +89,7 @@ function PillInput({ value, onChange, placeholder }) {
 
 function PillSelect({ value, onChange, children, placeholder }) {
   return (
-    <Box sx={{ position: "relative", boxSizing: "border-box", height: 44, borderRadius: "14px", background: berwazColors.neutralSectionAlt }}>
+    <Box sx={{ position: "relative", boxSizing: "border-box", height: 44, borderRadius: 0, background: berwazColors.neutralSectionAlt }}>
       <Box
         component="select"
         value={value}
@@ -289,8 +289,8 @@ export default function CreateOrder() {
           sx={{
             height: 44,
             padding: "0 22px",
-            borderRadius: "22px",
-            border: `1px solid ${berwazColors.borderAlt}`,
+            borderRadius: 0,
+            border: `2px solid ${berwazColors.borderAlt}`,
             background: "transparent",
             color: berwazColors.ink,
             fontSize: 13,
@@ -385,7 +385,7 @@ export default function CreateOrder() {
                           alignItems: "center",
                           gap: "12px",
                           border: `1px solid ${berwazColors.border}`,
-                          borderRadius: "14px",
+                          borderRadius: 0,
                           padding: "10px 12px",
                         }}
                       >
@@ -394,9 +394,9 @@ export default function CreateOrder() {
                             width: 40,
                             height: 50,
                             flex: "0 0 auto",
-                            borderRadius: "9px",
+                            borderRadius: 0,
                             overflow: "hidden",
-                            background: p.media?.[0]?.url ? undefined : "repeating-linear-gradient(135deg, #E9DDD7 0 8px, #F4ECE8 8px 16px)",
+                            background: p.media?.[0]?.url ? undefined : "repeating-linear-gradient(135deg, #F3EDE3 0 8px, #F3EDE3 8px 16px)",
                           }}
                         >
                           {p.media?.[0]?.url && (
@@ -416,8 +416,8 @@ export default function CreateOrder() {
                           sx={{
                             height: 34,
                             padding: "0 16px",
-                            borderRadius: "17px",
-                            border: `1px solid ${berwazColors.borderAlt}`,
+                            borderRadius: 0,
+                            border: `2px solid ${berwazColors.borderAlt}`,
                             background: "transparent",
                             color: berwazColors.ink,
                             fontSize: 12,
@@ -443,8 +443,8 @@ export default function CreateOrder() {
                               sx={{
                                 height: 34,
                                 padding: "0 14px",
-                                borderRadius: "17px",
-                                border: `1px solid ${berwazColors.borderAlt}`,
+                                borderRadius: 0,
+                                border: `2px solid ${berwazColors.borderAlt}`,
                                 background: "transparent",
                                 color: berwazColors.mutedDark,
                                 fontSize: 12,
@@ -477,7 +477,7 @@ export default function CreateOrder() {
                     alignItems: "center",
                     gap: "12px",
                     border: `1px solid ${berwazColors.border}`,
-                    borderRadius: "14px",
+                    borderRadius: 0,
                     padding: "10px 12px",
                   }}
                 >
@@ -486,9 +486,9 @@ export default function CreateOrder() {
                       width: 40,
                       height: 50,
                       flex: "0 0 auto",
-                      borderRadius: "9px",
+                      borderRadius: 0,
                       overflow: "hidden",
-                      background: l.image ? undefined : "repeating-linear-gradient(135deg, #E9DDD7 0 8px, #F4ECE8 8px 16px)",
+                      background: l.image ? undefined : "repeating-linear-gradient(135deg, #F3EDE3 0 8px, #F3EDE3 8px 16px)",
                     }}
                   >
                     {l.image && <img src={l.image} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
@@ -501,7 +501,7 @@ export default function CreateOrder() {
                     <Box
                       component="button"
                       onClick={() => updateQty(l.key, -1)}
-                      sx={{ width: 30, height: 30, borderRadius: "15px", border: `1px solid ${berwazColors.borderAlt}`, background: "transparent", color: berwazColors.mutedDark, fontSize: 14, cursor: "pointer" }}
+                      sx={{ width: 30, height: 30, borderRadius: 0, border: `2px solid ${berwazColors.borderAlt}`, background: "transparent", color: berwazColors.mutedDark, fontSize: 14, cursor: "pointer" }}
                     >
                       −
                     </Box>
@@ -509,7 +509,7 @@ export default function CreateOrder() {
                     <Box
                       component="button"
                       onClick={() => updateQty(l.key, 1)}
-                      sx={{ width: 30, height: 30, borderRadius: "15px", border: `1px solid ${berwazColors.borderAlt}`, background: "transparent", color: berwazColors.mutedDark, fontSize: 14, cursor: "pointer" }}
+                      sx={{ width: 30, height: 30, borderRadius: 0, border: `2px solid ${berwazColors.borderAlt}`, background: "transparent", color: berwazColors.mutedDark, fontSize: 14, cursor: "pointer" }}
                     >
                       +
                     </Box>
@@ -548,10 +548,11 @@ export default function CreateOrder() {
             disabled={submitting}
             sx={{
               height: 48,
-              borderRadius: "24px",
+              borderRadius: 0,
               border: "none",
               background: berwazColors.accent,
               color: berwazColors.paper,
+              fontWeight: 700,
               fontSize: 13.5,
               cursor: submitting ? "default" : "pointer",
               opacity: submitting ? 0.7 : 1,

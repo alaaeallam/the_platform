@@ -44,9 +44,9 @@ export const berwazColors = {
 };
 
 export const displayFont =
-  "var(--font-instrument), var(--font-amiri), 'Instrument Serif', 'Amiri', Georgia, serif";
+  "var(--font-instrument), 'Instrument Serif', Georgia, serif";
 export const bodyFont =
-  "var(--font-manrope), var(--font-almarai), 'Manrope', 'Almarai', system-ui, sans-serif";
+  "var(--font-manrope), 'Manrope', system-ui, sans-serif";
 
 // Shared building blocks so every page speaks the same visual language.
 export const ui = {
@@ -163,7 +163,56 @@ export function createBerwazTheme(dir = "ltr") {
         styleOverrides: { root: { backgroundImage: "none" } },
       },
       MuiDialog: {
-        styleOverrides: { paper: { border: `2px solid ${berwazColors.ink}` } },
+        styleOverrides: { paper: { border: `2px solid ${berwazColors.ink}`, boxShadow: `8px 8px 0 ${berwazColors.ink}` } },
+      },
+      // ---- admin / data UI ----
+      MuiCard: {
+        defaultProps: { elevation: 0 },
+        styleOverrides: { root: { border: `2px solid ${berwazColors.ink}`, background: berwazColors.white } },
+      },
+      MuiTableContainer: {
+        styleOverrides: { root: { border: `2px solid ${berwazColors.ink}`, background: berwazColors.white, boxShadow: "none" } },
+      },
+      MuiTableCell: {
+        styleOverrides: {
+          root: { borderBottom: `1px solid ${berwazColors.line}`, fontSize: 14 },
+          head: {
+            background: berwazColors.sand,
+            color: berwazColors.ink,
+            fontWeight: 700,
+            fontSize: 12,
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+            borderBottom: `2px solid ${berwazColors.ink}`,
+          },
+        },
+      },
+      MuiTableRow: {
+        styleOverrides: { root: { "&.MuiTableRow-hover:hover": { background: berwazColors.bg } } },
+      },
+      MuiChip: {
+        styleOverrides: { root: { borderRadius: 0, fontWeight: 700 }, outlined: { borderWidth: 2, borderColor: berwazColors.ink } },
+      },
+      MuiMenu: {
+        styleOverrides: { paper: { border: `2px solid ${berwazColors.ink}`, boxShadow: `4px 4px 0 ${berwazColors.ink} !important` } },
+      },
+      MuiPopover: {
+        styleOverrides: { paper: { borderRadius: 0 } },
+      },
+      MuiAccordion: {
+        defaultProps: { disableGutters: true, elevation: 0 },
+        styleOverrides: { root: { border: `2px solid ${berwazColors.ink}`, background: berwazColors.white, "&::before": { display: "none" } } },
+      },
+      MuiTab: {
+        styleOverrides: { root: { textTransform: "none", fontWeight: 700, fontSize: 15 } },
+      },
+      MuiTabs: {
+        styleOverrides: { indicator: { height: 3, background: berwazColors.ink } },
+      },
+      MuiSwitch: {
+        styleOverrides: {
+          switchBase: { "&.Mui-checked + .MuiSwitch-track": { background: berwazColors.sage, opacity: 1 } },
+        },
       },
     },
   });

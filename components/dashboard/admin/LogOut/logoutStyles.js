@@ -2,7 +2,7 @@ export const logoutStyles = {
   wrapper: {
     width: "100%",
     p: { xs: 2, sm: 3 },
-    bgcolor: "#F7FBFF",
+    bgcolor: "#FBF8F2",
     mx: "auto",
     maxWidth: 500,
         fontFamily: "Inter, Roboto, Arial, sans-serif",
@@ -31,7 +31,7 @@ export const logoutStyles = {
 
   subtitle: {
     fontSize: "13px",
-    color: "#6B7280",
+    color: "#5B524A",
     mb: 3,
   },
 

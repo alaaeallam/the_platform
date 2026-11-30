@@ -51,10 +51,11 @@ export default function AddressListPage() {
             flex: "0 0 auto",
             height: 42,
             padding: "0 20px",
-            borderRadius: "21px",
+            borderRadius: 0,
             border: "none",
             background: berwazColors.accent,
             color: berwazColors.paper,
+            fontWeight: 700,
             fontSize: 12.5,
             whiteSpace: "nowrap",
             cursor: "pointer",
@@ -81,7 +82,7 @@ export default function AddressListPage() {
                 {item.full_name}
               </Typography>
               <Typography sx={{ fontSize: 12.5, color: berwazColors.mutedDark }}>{item.phone}</Typography>
-              <Typography sx={{ fontSize: 12.5, fontWeight: 300, color: berwazColors.muted, lineHeight: 1.6, marginTop: "4px" }}>
+              <Typography sx={{ fontSize: 12.5, fontWeight: 400, color: berwazColors.muted, lineHeight: 1.6, marginTop: "4px" }}>
                 {item.address_line_1}
                 {item.address_line_2 && <><br />{item.address_line_2}</>}
                 <br />
@@ -96,7 +97,7 @@ export default function AddressListPage() {
                   sx={{
                     height: 24,
                     padding: "0 10px",
-                    borderRadius: "12px",
+                    borderRadius: 0,
                     background: berwazColors.neutralSection,
                     color: berwazColors.mutedDark,
                     fontSize: 11,
@@ -112,7 +113,7 @@ export default function AddressListPage() {
                     sx={{
                       height: 24,
                       padding: "0 10px",
-                      borderRadius: "12px",
+                      borderRadius: 0,
                       background: berwazColors.blush,
                       color: berwazColors.accent,
                       fontSize: 11,

@@ -1,6 +1,6 @@
 // const styles = {
 //   page: {
-//     backgroundColor: "#f9fafb", // softer background
+//     backgroundColor: "#FBF8F2", // softer background
 //     padding: {
 //       xs: "16px",
 //       sm: "24px",
@@ -29,13 +29,13 @@
 //       sm: "18px",
 //     },
 //     fontWeight: 600,
-//     color: "#111827",
+//     color: "#17130F",
 //   },
 
 //   card: {
 //     backgroundColor: "#ffffff",
-//     border: "1px solid #e5e7eb",
-//     borderRadius: "10px",
+//     border: "1px solid #D9D1C4",
+//     borderRadius: 0,
 //     padding: {
 //       xs: "16px",
 //       sm: "20px",

@@ -86,8 +86,8 @@ export default function AttributeTable() {
           sx={{
             textTransform: "none",
             fontWeight: 600,
-            bgcolor: "#f36823",
-            "&:hover": { bgcolor: "#d3541c" },
+            bgcolor: "#17130F",
+            "&:hover": { bgcolor: "#3E3731" },
           }}
         >
           + Create Attribute
@@ -196,7 +196,7 @@ export default function AttributeTable() {
                   <TableCell align="right" sx={styles.td}>
                     <IconButton
                       onClick={() => handleEdit(row._id)}
-                      sx={{ color: "#2563EB" }}
+                      sx={{ color: "#1C93A0" }}
                     >
                       <EditIcon fontSize="small" />
                     </IconButton>

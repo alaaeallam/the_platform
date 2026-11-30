@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Box, Typography, Drawer, useMediaQuery } from "@mui/material";
+import Link from "next/link";
+import { Box, Drawer, useMediaQuery } from "@mui/material";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { signOut } from "next-auth/react";
-import toast from "react-hot-toast";
 import { useLocale } from "@/context/LocaleContext";
-import { berwazColors } from "@/components/storefront/theme";
+import { berwazColors as c, displayFont } from "@/components/storefront/theme";
+import GlassStrip from "@/components/storefront/ui/GlassStrip";
+import { MenuIcon, ArrowIcon } from "@/components/storefront/ui/Icons";
 import { fetchAdminOrders } from "@/slice/adminOrderSlice";
 import { fetchProducts } from "@/slice/productSlice";
 import { isLowStock } from "@/utils/productStats";
@@ -50,50 +52,53 @@ const NAV_GROUPS = [
   },
 ];
 
-function NavButton({ label, count, countColor, active, onClick }) {
-  const { dir } = useLocale();
-  const barSide = dir === "rtl" ? "insetInlineEnd" : "insetInlineStart";
-
+function NavButton({ label, count, countBg, active, onClick }) {
   return (
     <Box
       component="button"
       onClick={onClick}
+      aria-current={active ? "page" : undefined}
       sx={{
-        border: "none",
+        border: 0,
         textAlign: "start",
         cursor: "pointer",
         display: "flex",
         alignItems: "center",
         gap: "12px",
-        height: 46,
-        padding: "0 26px",
-        background: active ? berwazColors.neutralSection : "transparent",
-        color: active ? berwazColors.ink : berwazColors.mutedDark,
-        fontSize: 13.5,
-        fontWeight: active ? 500 : 400,
+        minHeight: 42,
+        px: "14px",
+        mx: "12px",
+        width: "calc(100% - 24px)",
+        background: active ? c.yellow : "transparent",
+        color: active ? c.ink : c.bg,
+        fontSize: 15,
+        fontWeight: active ? 700 : 500,
         fontFamily: "inherit",
-        width: "100%",
-        position: "relative",
-        "&:hover": { background: berwazColors.neutralSectionAlt },
-        "&::before": active
-          ? {
-              content: '""',
-              position: "absolute",
-              [barSide]: 0,
-              top: "10%",
-              bottom: "10%",
-              width: "3px",
-              borderRadius: "2px",
-              background: berwazColors.accent,
-            }
-          : undefined,
+        outline: active ? `2px solid ${c.ink}` : "none",
+        "&:hover": { background: active ? c.yellow : "rgba(251,248,242,.08)" },
+        "&:focus-visible": { outline: `2px solid ${c.yellow}`, outlineOffset: "2px" },
       }}
     >
       <span>{label}</span>
       {count != null && (
-        <span style={{ marginInlineStart: "auto", fontSize: 11.5, color: countColor || berwazColors.mutedAlt }}>
+        <Box
+          component="span"
+          sx={{
+            marginInlineStart: "auto",
+            minWidth: 24,
+            height: 22,
+            px: "6px",
+            display: "grid",
+            placeItems: "center",
+            fontSize: 12,
+            fontWeight: 700,
+            color: c.ink,
+            background: countBg,
+            border: `1.5px solid ${c.ink}`,
+          }}
+        >
           {count}
-        </span>
+        </Box>
       )}
     </Box>
   );
@@ -130,9 +135,6 @@ function SidebarContent({ onNavigate }) {
     );
   });
   const todayCollected = todayOrders.reduce((sum, o) => sum + (Number(o.total_amount) || 0), 0);
-  const shiftBody = a.shiftBody
-    .replace("{o}", String(todayOrders.length))
-    .replace("{v}", `${todayCollected.toLocaleString("en-US")} EGP`);
 
   const go = (path) => {
     router.push(path);
@@ -148,153 +150,77 @@ function SidebarContent({ onNavigate }) {
   };
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        height: "100%",
-        background: berwazColors.neutralSectionAlt,
-        padding: "28px 0 24px",
-      }}
-    >
-      <Box sx={{ padding: "0 26px 24px", display: "flex", flexDirection: "column", gap: "3px" }}>
-        <Typography
-          sx={{
-            fontFamily: "var(--font-instrument), 'Instrument Serif', serif",
-            fontSize: 25,
-            fontWeight: 600,
-            letterSpacing: "0.16em",
-            color: berwazColors.ink,
-            lineHeight: 1,
-          }}
-        >
-          BERWAZ
-        </Typography>
-        <Typography sx={{ fontSize: 8.5, letterSpacing: "0.28em", color: berwazColors.mutedAlt, textTransform: "uppercase" }}>
-          {a.adminSub}
-        </Typography>
-      </Box>
+    <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100%", background: c.ink, color: c.bg }}>
+      <GlassStrip variant="thin" />
 
-      <Box sx={{ padding: "0 18px 18px" }}>
-        <Box
-          component="a"
-          href="/"
-          sx={{
-            border: "none",
-            background: "transparent",
-            width: "100%",
-            textAlign: "start",
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            height: 44,
-            padding: "0 14px",
-            borderRadius: "12px",
-            color: berwazColors.mutedDark,
-            fontSize: 13.5,
-            fontFamily: "inherit",
-            textDecoration: "none",
-            "&:hover": { background: berwazColors.neutralSection },
-          }}
-        >
-          {a.viewStore}
+      {/* Brand */}
+      <Box sx={{ display: "flex", alignItems: "center", gap: "12px", p: "22px 22px 20px" }}>
+        <Box component="img" src="/images/berwaz/logo.png" alt="" sx={{ width: 52, height: 52, objectFit: "contain", background: c.bg, borderRadius: "50%", border: `2px solid ${c.bg}` }} />
+        <Box>
+          <Box sx={{ fontFamily: displayFont, fontSize: 30, lineHeight: 1 }}>Berwaz</Box>
+          <Box sx={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: c.yellow, mt: "4px" }}>Studio admin</Box>
         </Box>
       </Box>
 
-      {NAV_GROUPS.map((group) => (
-        <Box key={group.key} sx={{ display: "flex", flexDirection: "column", paddingBottom: "6px" }}>
-          <Box sx={{ padding: "0 26px 12px" }}>
-            <Typography sx={{ fontSize: 10.5, letterSpacing: "0.18em", textTransform: "uppercase", color: berwazColors.mutedAlt }}>
+      {/* Today at a glance */}
+      <Box sx={{ mx: "22px", mb: "18px", border: `1.5px solid ${c.lineDark}`, display: "grid", gridTemplateColumns: "1fr 1fr" }}>
+        <Box sx={{ p: "10px 12px", borderInlineEnd: `1.5px solid ${c.lineDark}` }}>
+          <Box sx={{ fontSize: 11, color: c.onDark, letterSpacing: "0.08em", textTransform: "uppercase" }}>Today</Box>
+          <Box sx={{ fontFamily: displayFont, fontSize: 26, lineHeight: 1.1 }}>{todayOrders.length} <Box component="span" sx={{ fontFamily: "inherit", fontSize: 15 }}>orders</Box></Box>
+        </Box>
+        <Box sx={{ p: "10px 12px" }}>
+          <Box sx={{ fontSize: 11, color: c.onDark, letterSpacing: "0.08em", textTransform: "uppercase" }}>Value</Box>
+          <Box sx={{ fontFamily: displayFont, fontSize: 26, lineHeight: 1.1, whiteSpace: "nowrap" }}>{todayCollected.toLocaleString("en-US")} <Box component="span" sx={{ fontSize: 15 }}>EGP</Box></Box>
+        </Box>
+      </Box>
+
+      <Box component="nav" aria-label="Admin" sx={{ display: "flex", flexDirection: "column", gap: "18px", pb: "18px" }}>
+        {NAV_GROUPS.map((group) => (
+          <Box key={group.key} sx={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+            <Box sx={{ px: "26px", pb: "6px", fontSize: 11, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: c.yellow }}>
               {a.groups[group.key]}
-            </Typography>
-          </Box>
-          <Box sx={{ display: "flex", flexDirection: "column" }}>
+            </Box>
             {group.items.map((item) => {
               let count = null;
-              let countColor;
+              let countBg;
               if (item.key === "orders" && pendingCount) {
                 count = pendingCount;
-                countColor = berwazColors.accent;
+                countBg = c.orange;
               }
               if (item.key === "inventory" && lowStockCount) {
                 count = lowStockCount;
-                countColor = "#96683A";
+                countBg = c.pink;
               }
               return (
                 <NavButton
                   key={item.key}
                   label={a.nav[item.key]}
                   count={count}
-                  countColor={countColor}
+                  countBg={countBg}
                   active={isActive(item.path)}
                   onClick={() => go(item.path)}
                 />
               );
             })}
           </Box>
-          <Box sx={{ margin: "16px 26px 10px", height: "1px", background: berwazColors.border }} />
-        </Box>
-      ))}
+        ))}
+      </Box>
 
-      <Box sx={{ marginBottom: "8px" }}>
+      <Box sx={{ mt: "auto", p: "16px 22px 22px", borderTop: `1px solid ${c.lineDark}`, display: "flex", flexDirection: "column", gap: "10px" }}>
+        <Box
+          component={Link}
+          href="/"
+          onClick={onNavigate}
+          sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", height: 44, border: `2px solid ${c.bg}`, color: c.bg, fontWeight: 700, fontSize: 14, textDecoration: "none", "&:hover": { background: c.bg, color: c.ink } }}
+        >
+          {a.viewStore} <ArrowIcon size={16} />
+        </Box>
         <Box
           component="button"
           onClick={() => signOut({ callbackUrl: "/" })}
-          sx={{
-            border: "none",
-            background: "transparent",
-            width: "100%",
-            textAlign: "start",
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-            height: 46,
-            padding: "0 26px",
-            color: "#A25B5B",
-            fontSize: 13.5,
-            fontFamily: "inherit",
-            "&:hover": { background: berwazColors.neutralSection },
-          }}
+          sx={{ height: 40, border: 0, background: "none", color: c.onDark, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textDecoration: "underline", textUnderlineOffset: "4px", "&:hover": { color: c.pink } }}
         >
           {t.dashboard.logout}
-        </Box>
-      </Box>
-
-      <Box sx={{ marginTop: "auto", padding: "14px 26px 0" }}>
-        <Box sx={{ borderRadius: "16px", background: berwazColors.blush, padding: "16px 18px" }}>
-          <Typography
-            sx={{
-              fontFamily: "var(--font-instrument), 'Instrument Serif', serif",
-              fontSize: 17,
-              color: "#4A2E38",
-              marginBottom: "5px",
-            }}
-          >
-            {a.shiftTitle}
-          </Typography>
-          <Typography sx={{ fontSize: 11.5, fontWeight: 300, color: "#7C5F69", lineHeight: 1.55, marginBottom: "13px" }}>
-            {shiftBody}
-          </Typography>
-          <Box
-            component="button"
-            onClick={() => toast(a.exportComingSoon)}
-            sx={{
-              height: 38,
-              padding: "0 16px",
-              borderRadius: "19px",
-              border: "1px solid #DDBFC5",
-              background: "transparent",
-              color: "#4A2E38",
-              fontSize: 12,
-              whiteSpace: "nowrap",
-              cursor: "pointer",
-              fontFamily: "inherit",
-            }}
-          >
-            {a.exportDay}
-          </Box>
         </Box>
       </Box>
     </Box>
@@ -302,21 +228,16 @@ function SidebarContent({ onNavigate }) {
 }
 
 export default function AdminSidebar() {
-  const { t, lang, dir } = useLocale();
+  const { dir } = useLocale();
   const [open, setOpen] = useState(false);
   const compact = useMediaQuery("(max-width:1179px)");
 
   if (!compact) {
     return (
-      <Box
-        sx={{
-          width: 272,
-          flex: "0 0 auto",
-          borderInlineEnd: `1px solid ${berwazColors.border}`,
-          minHeight: "100vh",
-        }}
-      >
-        <SidebarContent />
+      <Box sx={{ width: 272, flex: "0 0 auto", borderInlineEnd: `2px solid ${c.ink}`, minHeight: "100vh", background: c.ink }}>
+        <Box sx={{ position: "sticky", top: 0, maxHeight: "100vh", overflowY: "auto", scrollbarWidth: "thin", scrollbarColor: `${c.lineDark} transparent` }}>
+          <SidebarContent />
+        </Box>
       </Box>
     );
   }
@@ -327,61 +248,36 @@ export default function AdminSidebar() {
         sx={{
           display: "flex",
           alignItems: "center",
-          justifyContent: "space-between",
-          gap: "14px",
-          padding: "14px 18px",
-          borderBottom: `1px solid ${berwazColors.border}`,
-          background: berwazColors.paper,
+          gap: "12px",
+          px: "12px",
+          height: 64,
+          borderBottom: `2px solid ${c.ink}`,
+          background: c.ink,
+          color: c.bg,
           position: "sticky",
           top: 0,
           zIndex: 20,
         }}
       >
-        <Box sx={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <Box
-            component="button"
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-            sx={{
-              width: 44,
-              height: 44,
-              marginInlineStart: "-10px",
-              border: "none",
-              background: "transparent",
-              cursor: "pointer",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "4px",
-            }}
-          >
-            <span style={{ width: 18, height: 1.6, background: berwazColors.mutedDark, display: "block" }} />
-            <span style={{ width: 18, height: 1.6, background: berwazColors.mutedDark, display: "block" }} />
-            <span style={{ width: 12, height: 1.6, background: berwazColors.mutedDark, display: "block" }} />
-          </Box>
-          <Typography
-            sx={{
-              fontFamily: "var(--font-instrument), 'Instrument Serif', serif",
-              fontSize: 21,
-              fontWeight: 600,
-              letterSpacing: "0.16em",
-              color: berwazColors.ink,
-            }}
-          >
-            BERWAZ
-          </Typography>
+        <Box
+          component="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open menu"
+          sx={{ width: 44, height: 44, border: 0, background: "transparent", cursor: "pointer", display: "grid", placeItems: "center", color: c.bg }}
+        >
+          <MenuIcon />
         </Box>
-        <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
-        </Box>
+        <Box component="img" src="/images/berwaz/logo.png" alt="" sx={{ width: 38, height: 38, objectFit: "contain", background: c.bg, borderRadius: "50%" }} />
+        <Box sx={{ fontFamily: displayFont, fontSize: 26, lineHeight: 1 }}>Berwaz</Box>
+        <Box sx={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: c.yellow }}>Admin</Box>
       </Box>
 
       <Drawer
         open={open}
         onClose={() => setOpen(false)}
         anchor={dir === "rtl" ? "right" : "left"}
-        PaperProps={{ sx: { width: 278 } }}
-        slotProps={{ backdrop: { sx: { backgroundColor: "rgba(42,35,32,.42)" } } }}
+        PaperProps={{ sx: { width: 288, background: c.ink, border: 0 } }}
+        slotProps={{ backdrop: { sx: { backgroundColor: "rgba(23,19,15,.5)" } } }}
       >
         <SidebarContent onNavigate={() => setOpen(false)} />
       </Drawer>

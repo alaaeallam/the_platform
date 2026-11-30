@@ -48,8 +48,8 @@ export default function CreateProductPage() {
           sx={{
             height: 44,
             padding: "0 22px",
-            borderRadius: "22px",
-            border: `1px solid ${berwazColors.borderAlt}`,
+            borderRadius: 0,
+            border: `2px solid ${berwazColors.borderAlt}`,
             background: "transparent",
             color: berwazColors.ink,
             fontSize: 13,

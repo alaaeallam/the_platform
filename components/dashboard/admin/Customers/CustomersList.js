@@ -48,7 +48,7 @@ export default function CustomersList() {
           display: "flex",
           alignItems: "center",
           height: 40,
-          borderRadius: "20px",
+          borderRadius: 0,
           background: berwazColors.neutralSectionAlt,
           padding: "0 16px",
           gap: "10px",
@@ -85,7 +85,7 @@ export default function CustomersList() {
       </Box>
 
       {customers && customers.length > 0 && (
-        <Typography sx={{ fontSize: 11.5, fontWeight: 300, color: berwazColors.mutedAlt, marginBottom: "16px" }}>
+        <Typography sx={{ fontSize: 11.5, fontWeight: 400, color: berwazColors.mutedAlt, marginBottom: "16px" }}>
           {a.customersNote}
         </Typography>
       )}
@@ -123,7 +123,7 @@ export default function CustomersList() {
           >
             {a.empty.customers}
           </Typography>
-          <Typography sx={{ fontSize: 12.5, fontWeight: 300, color: berwazColors.muted, lineHeight: 1.6, textAlign: "center", maxWidth: 320 }}>
+          <Typography sx={{ fontSize: 12.5, fontWeight: 400, color: berwazColors.muted, lineHeight: 1.6, textAlign: "center", maxWidth: 320 }}>
             {a.emptyBody}
           </Typography>
         </Box>
@@ -146,8 +146,8 @@ export default function CustomersList() {
               key={c._id}
               sx={{
                 border: `1px solid ${berwazColors.border}`,
-                borderRadius: "18px",
-                background: "#FFFDFC",
+                borderRadius: 0,
+                background: "#FFFFFF",
                 padding: "16px 18px",
                 display: "flex",
                 gap: "16px",
@@ -161,9 +161,9 @@ export default function CustomersList() {
                     width: 40,
                     height: 40,
                     flex: "0 0 auto",
-                    borderRadius: "20px",
-                    background: "#E4CFD5",
-                    color: "#7C5F69",
+                    borderRadius: 0,
+                    background: "#F3EDE3",
+                    color: "#5B524A",
                     fontSize: 13,
                     display: "flex",
                     alignItems: "center",
@@ -174,7 +174,7 @@ export default function CustomersList() {
                 </Box>
                 <Box sx={{ minWidth: 0, display: "flex", flexDirection: "column", gap: "4px" }}>
                   <Typography sx={{ fontSize: 14, color: berwazColors.ink }}>{c.name || c.email}</Typography>
-                  <Typography sx={{ fontSize: 11.5, fontWeight: 300, color: berwazColors.mutedAlt }}>
+                  <Typography sx={{ fontSize: 11.5, fontWeight: 400, color: berwazColors.mutedAlt }}>
                     {c.phone || "—"} · {a.joined} {joined}
                   </Typography>
                 </Box>
@@ -189,7 +189,7 @@ export default function CustomersList() {
                   justifyContent: { xs: "space-between", sm: "flex-end" },
                 }}
               >
-                <Typography sx={{ fontSize: 12, fontWeight: 300, color: berwazColors.mutedAlt, whiteSpace: "nowrap" }}>
+                <Typography sx={{ fontSize: 12, fontWeight: 400, color: berwazColors.mutedAlt, whiteSpace: "nowrap" }}>
                   {c.orderCount} {a.ordersShort}
                 </Typography>
                 <Typography sx={{ fontSize: 13.5, color: berwazColors.accent, fontWeight: 500, whiteSpace: "nowrap" }}>
@@ -204,8 +204,8 @@ export default function CustomersList() {
                   sx={{
                     height: 34,
                     padding: "0 16px",
-                    borderRadius: "17px",
-                    border: `1px solid ${berwazColors.borderAlt}`,
+                    borderRadius: 0,
+                    border: `2px solid ${berwazColors.borderAlt}`,
                     background: "transparent",
                     color: berwazColors.ink,
                     fontSize: 12,

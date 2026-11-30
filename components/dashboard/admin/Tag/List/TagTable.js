@@ -80,9 +80,9 @@ export default function TagTable() {
           sx={{
             textTransform: "none",
             fontWeight: 600,
-            bgcolor: "#f36823",
+            bgcolor: "#17130F",
             "&:hover": {
-              bgcolor: "#d3541c",
+              bgcolor: "#3E3731",
             },
           }}
         >
@@ -144,7 +144,7 @@ export default function TagTable() {
                   <TableCell sx={styles.td} align="right">
                     <IconButton
                       onClick={() => handleEdit(row._id)}
-                      sx={{ color: "#2563EB" }}
+                      sx={{ color: "#1C93A0" }}
                     >
                       <EditIcon fontSize="small" />
                     </IconButton>

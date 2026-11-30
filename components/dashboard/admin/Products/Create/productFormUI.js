@@ -8,8 +8,8 @@ export function FieldCard({ label, children, sx }) {
     <Box
       sx={{
         border: `1px solid ${berwazColors.border}`,
-        borderRadius: "18px",
-        background: "#FFFDFC",
+        borderRadius: 0,
+        background: "#FFFFFF",
         padding: "20px 22px",
         display: "flex",
         flexDirection: "column",
@@ -54,7 +54,7 @@ export function PillInput({ value, onChange, placeholder, suffix, type = "text" 
       sx={{
         boxSizing: "border-box",
         height: 44,
-        borderRadius: "14px",
+        borderRadius: 0,
         background: berwazColors.neutralSectionAlt,
         display: "flex",
         alignItems: "center",
@@ -94,7 +94,7 @@ export function PillSelect({ value, onChange, children, placeholder }) {
         position: "relative",
         boxSizing: "border-box",
         height: 44,
-        borderRadius: "14px",
+        borderRadius: 0,
         background: berwazColors.neutralSectionAlt,
       }}
     >
@@ -148,7 +148,7 @@ export function Chip({ selected, onClick, children }) {
       sx={{
         height: 36,
         padding: "0 16px",
-        borderRadius: "18px",
+        borderRadius: 0,
         border: `1px solid ${selected ? berwazColors.accent : berwazColors.borderAlt}`,
         background: selected ? berwazColors.blush : "transparent",
         color: selected ? berwazColors.accent : berwazColors.mutedDark,

@@ -2,7 +2,7 @@ export const AttributeTableStyles = {
   wrapper: {
     width: "100%",
     p: { xs: 2, sm: 3 },
-    bgcolor: "#F7FBFF",
+    bgcolor: "#FBF8F2",
    // borderRadius: 2,
     mx: "auto",
     maxWidth: { lg: 1200, xl: 1400 },
@@ -48,16 +48,16 @@ export const AttributeTableStyles = {
     "&:last-child td": { borderBottom: 0 },
     transition: "all 0.2s ease-in-out",
     "&:hover": {
-      bgcolor: "#F9F5FF",
+      bgcolor: "#FBF8F2",
       transform: "translateY(-1px)",
       boxShadow: "0 4px 12px rgba(137, 14, 238, 0.1)",
-      "& td": { color: "#ee6b0e" },
+      "& td": { color: "#17130F" },
     },
   },
 
   td: {
     fontSize: "14px",
-    color: "#111827",
+    color: "#17130F",
     px: 2,
     py: 1.4,
       whiteSpace: "nowrap",
@@ -74,13 +74,13 @@ export const AttributeTableStyles = {
   card: {
     p: 2.5,
     borderRadius: 2,
-    border: "1px solid #EFF2F7",
+    border: "1px solid #FBF8F2",
     bgcolor: "#FFFFFF",
     transition: "all 0.3s ease-in-out",
     "&:hover": {
       transform: "translateY(-2px)",
       boxShadow: "0 8px 25px rgba(242, 139, 14, 0.15)",
-      borderColor: "#f36823",
+      borderColor: "#17130F",
     },
   },
 
@@ -92,12 +92,12 @@ export const AttributeTableStyles = {
 
   mobileLabel: {
     fontSize: "12px",
-    color: "#6B7280",
+    color: "#5B524A",
   },
 
   mobileValue: {
     fontSize: "14px",
     fontWeight: 600,
-    color: "#111827",
+    color: "#17130F",
   },
 };

@@ -13,8 +13,8 @@ function FieldCard({ label, hint, children }) {
     <Box
       sx={{
         border: `1px solid ${berwazColors.border}`,
-        borderRadius: "18px",
-        background: "#FFFDFC",
+        borderRadius: 0,
+        background: "#FFFFFF",
         padding: "18px 20px",
         display: "flex",
         flexDirection: "column",
@@ -26,7 +26,7 @@ function FieldCard({ label, hint, children }) {
       </Typography>
       {children}
       {hint && (
-        <Typography sx={{ fontSize: 11.5, fontWeight: 300, color: berwazColors.muted, lineHeight: 1.5 }}>
+        <Typography sx={{ fontSize: 11.5, fontWeight: 400, color: berwazColors.muted, lineHeight: 1.5 }}>
           {hint}
         </Typography>
       )}
@@ -40,7 +40,7 @@ function TextField({ value, onChange, suffix, placeholder }) {
       sx={{
         boxSizing: "border-box",
         height: 44,
-        borderRadius: "14px",
+        borderRadius: 0,
         background: berwazColors.neutralSectionAlt,
         display: "flex",
         alignItems: "center",
@@ -82,7 +82,7 @@ function TextArea({ value, onChange }) {
       sx={{
         boxSizing: "border-box",
         width: "100%",
-        borderRadius: "14px",
+        borderRadius: 0,
         background: berwazColors.neutralSectionAlt,
         border: "none",
         outline: "none",
@@ -106,8 +106,8 @@ function Toggle({ on, onToggle, label }) {
         height: 40,
         alignSelf: "flex-start",
         padding: "0 8px 0 6px",
-        borderRadius: "20px",
-        border: `1px solid ${berwazColors.borderAlt}`,
+        borderRadius: 0,
+        border: `2px solid ${berwazColors.borderAlt}`,
         background: "transparent",
         display: "flex",
         alignItems: "center",
@@ -121,7 +121,7 @@ function Toggle({ on, onToggle, label }) {
         sx={{
           width: 34,
           height: 20,
-          borderRadius: "10px",
+          borderRadius: 0,
           background: on ? berwazColors.accent : "#DCCFC9",
           display: "flex",
           alignItems: "center",
@@ -129,9 +129,9 @@ function Toggle({ on, onToggle, label }) {
           justifyContent: on ? "flex-end" : "flex-start",
         }}
       >
-        <Box sx={{ width: 14, height: 14, borderRadius: "7px", background: "#FFFDFC" }} />
+        <Box sx={{ width: 14, height: 14, borderRadius: 0, background: "#FFFFFF" }} />
       </Box>
-      <Typography sx={{ fontSize: 12.5, color: "#5C4F49", paddingInlineEnd: "6px" }}>{label}</Typography>
+      <Typography sx={{ fontSize: 12.5, color: "#3E3731", paddingInlineEnd: "6px" }}>{label}</Typography>
     </Box>
   );
 }
@@ -314,7 +314,7 @@ export default function AdminSettingsPage() {
           >
             {a.zones.title}
           </Typography>
-          <Typography sx={{ fontSize: 11.5, fontWeight: 300, color: berwazColors.muted, marginTop: "4px" }}>
+          <Typography sx={{ fontSize: 11.5, fontWeight: 400, color: berwazColors.muted, marginTop: "4px" }}>
             {a.zones.hint}
           </Typography>
         </Box>
@@ -324,10 +324,11 @@ export default function AdminSettingsPage() {
           sx={{
             height: 40,
             padding: "0 20px",
-            borderRadius: "20px",
+            borderRadius: 0,
             border: "none",
             background: berwazColors.accent,
             color: berwazColors.paper,
+            fontWeight: 700,
             fontSize: 12.5,
             cursor: "pointer",
             whiteSpace: "nowrap",
@@ -351,8 +352,8 @@ export default function AdminSettingsPage() {
             key={i}
             sx={{
               border: `1px solid ${berwazColors.border}`,
-              borderRadius: "16px",
-              background: "#FFFDFC",
+              borderRadius: 0,
+              background: "#FFFFFF",
               padding: "12px 14px",
               display: "flex",
               gap: "10px",
@@ -367,13 +368,6 @@ export default function AdminSettingsPage() {
                 placeholder={a.zones.nameEn}
               />
             </Box>
-            <Box sx={{ flex: "1 1 160px", minWidth: 140 }}>
-              <TextField
-                value={zone.name_ar}
-                onChange={(v) => updateZone(i, "name_ar", v)}
-                placeholder={a.zones.nameAr}
-              />
-            </Box>
             <Box sx={{ flex: "0 1 120px", minWidth: 100 }}>
               <TextField value={zone.fee} onChange={(v) => updateZone(i, "fee", v)} suffix="EGP" placeholder="0" />
             </Box>
@@ -383,7 +377,7 @@ export default function AdminSettingsPage() {
               sx={{
                 height: 34,
                 padding: "0 12px",
-                borderRadius: "17px",
+                borderRadius: 0,
                 border: "none",
                 background: "transparent",
                 color: berwazColors.mutedAlt,
@@ -424,7 +418,7 @@ export default function AdminSettingsPage() {
           <Box
             sx={{
               height: 150,
-              borderRadius: "14px",
+              borderRadius: 0,
               overflow: "hidden",
               background: values.hero_image
                 ? `url(${values.hero_image}) center/cover no-repeat`
@@ -443,8 +437,8 @@ export default function AdminSettingsPage() {
               alignSelf: "flex-start",
               height: 38,
               padding: "0 18px",
-              borderRadius: "19px",
-              border: `1px solid ${berwazColors.borderAlt}`,
+              borderRadius: 0,
+              border: `2px solid ${berwazColors.borderAlt}`,
               display: "inline-flex",
               alignItems: "center",
               fontSize: 12,
@@ -468,26 +462,17 @@ export default function AdminSettingsPage() {
           sx={{
             display: "grid",
             gap: "14px",
-            gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0,1fr))" },
+            gridTemplateColumns: "1fr",
           }}
         >
           <FieldCard label={a.hero.eyebrowEn}>
             <TextField value={values.hero_eyebrow_en} onChange={(v) => set("hero_eyebrow_en", v)} />
           </FieldCard>
-          <FieldCard label={a.hero.eyebrowAr}>
-            <TextField value={values.hero_eyebrow_ar} onChange={(v) => set("hero_eyebrow_ar", v)} />
-          </FieldCard>
           <FieldCard label={a.hero.titleEn} hint={a.hero.titleHint}>
             <TextArea value={values.hero_title_en} onChange={(v) => set("hero_title_en", v)} />
           </FieldCard>
-          <FieldCard label={a.hero.titleAr} hint={a.hero.titleHint}>
-            <TextArea value={values.hero_title_ar} onChange={(v) => set("hero_title_ar", v)} />
-          </FieldCard>
           <FieldCard label={a.hero.buttonEn}>
             <TextField value={values.hero_button_en} onChange={(v) => set("hero_button_en", v)} />
-          </FieldCard>
-          <FieldCard label={a.hero.buttonAr}>
-            <TextField value={values.hero_button_ar} onChange={(v) => set("hero_button_ar", v)} />
           </FieldCard>
         </Box>
       </Box>
@@ -500,10 +485,11 @@ export default function AdminSettingsPage() {
           sx={{
             height: 44,
             padding: "0 26px",
-            borderRadius: "22px",
+            borderRadius: 0,
             border: "none",
             background: berwazColors.accent,
             color: berwazColors.paper,
+            fontWeight: 700,
             fontSize: 13,
             cursor: saving ? "default" : "pointer",
             opacity: saving ? 0.7 : 1,

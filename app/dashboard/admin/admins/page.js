@@ -12,8 +12,8 @@ function FieldCard({ label, children }) {
     <Box
       sx={{
         border: `1px solid ${berwazColors.border}`,
-        borderRadius: "18px",
-        background: "#FFFDFC",
+        borderRadius: 0,
+        background: "#FFFFFF",
         padding: "20px 22px",
         display: "flex",
         flexDirection: "column",
@@ -46,7 +46,7 @@ function UserRow({ user, onPromote, promoting, a }) {
         alignItems: "center",
         gap: "14px",
         border: `1px solid ${berwazColors.border}`,
-        borderRadius: "14px",
+        borderRadius: 0,
         padding: "12px 14px",
       }}
     >
@@ -54,9 +54,9 @@ function UserRow({ user, onPromote, promoting, a }) {
         sx={{
           width: 36,
           height: 36,
-          borderRadius: "18px",
-          background: "#E4CFD5",
-          color: "#7C5F69",
+          borderRadius: 0,
+          background: "#F3EDE3",
+          color: "#5B524A",
           fontSize: 12.5,
           display: "flex",
           alignItems: "center",
@@ -80,8 +80,8 @@ function UserRow({ user, onPromote, promoting, a }) {
           sx={{
             height: 36,
             padding: "0 16px",
-            borderRadius: "18px",
-            border: `1px solid ${berwazColors.borderAlt}`,
+            borderRadius: 0,
+            border: `2px solid ${berwazColors.borderAlt}`,
             background: "transparent",
             color: berwazColors.ink,
             fontSize: 12,
@@ -174,14 +174,14 @@ export default function AdminsPage() {
         </FieldCard>
 
         <FieldCard label={a.admins.searchLabel}>
-          <Typography sx={{ fontSize: 11.5, fontWeight: 300, color: berwazColors.muted }}>{a.admins.searchHint}</Typography>
+          <Typography sx={{ fontSize: 11.5, fontWeight: 400, color: berwazColors.muted }}>{a.admins.searchHint}</Typography>
           <Box sx={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
             <Box
               sx={{
                 flex: "1 1 220px",
                 boxSizing: "border-box",
                 height: 44,
-                borderRadius: "14px",
+                borderRadius: 0,
                 background: berwazColors.neutralSectionAlt,
                 display: "flex",
                 alignItems: "center",
@@ -213,10 +213,11 @@ export default function AdminsPage() {
               sx={{
                 height: 44,
                 padding: "0 22px",
-                borderRadius: "22px",
+                borderRadius: 0,
                 border: "none",
                 background: berwazColors.accent,
                 color: berwazColors.paper,
+                fontWeight: 700,
                 fontSize: 13,
                 cursor: searching ? "default" : "pointer",
                 opacity: searching ? 0.7 : 1,

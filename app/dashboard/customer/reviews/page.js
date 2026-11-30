@@ -15,7 +15,7 @@ import { cardSx, emptyCardSx, emptyTitleSx } from "@/components/dashboard/custom
 
 const STATUS_STYLE = {
   approved: { bg: "#EBF0EC", fg: "#4F6B58" },
-  pending: { bg: "#F6EEE4", fg: "#96683A" },
+  pending: { bg: "#F3EDE3", fg: "#B4561A" },
   rejected: { bg: berwazColors.blush, fg: berwazColors.accent },
 };
 
@@ -80,13 +80,13 @@ export default function UserReviews() {
           return (
             <Box key={review._id} sx={{ ...cardSx, padding: "20px" }}>
               <Box sx={{ display: "flex", gap: "16px", marginBottom: "16px" }}>
-                <Avatar src={productImage} variant="rounded" sx={{ width: 72, height: 72, borderRadius: "12px" }} />
+                <Avatar src={productImage} variant="rounded" sx={{ width: 72, height: 72, borderRadius: 0 }} />
                 <Box sx={{ minWidth: 0 }}>
                   <Typography sx={{ fontSize: 14, color: berwazColors.ink, marginBottom: "4px" }}>
                     {review?.product_id?.name}
                   </Typography>
                   <Rating value={review.rating} readOnly size="small" sx={{ color: berwazColors.accent }} />
-                  <Typography sx={{ marginTop: "6px", fontSize: 12, fontWeight: 300, color: berwazColors.mutedAlt }}>
+                  <Typography sx={{ marginTop: "6px", fontSize: 12, fontWeight: 400, color: berwazColors.mutedAlt }}>
                     {new Date(review.createdAt).toDateString()}
                   </Typography>
                 </Box>
@@ -97,7 +97,7 @@ export default function UserReviews() {
                   display: "inline-flex",
                   height: 24,
                   padding: "0 10px",
-                  borderRadius: "12px",
+                  borderRadius: 0,
                   background: st.bg,
                   color: st.fg,
                   fontSize: 11,
@@ -115,7 +115,7 @@ export default function UserReviews() {
                 </Typography>
               )}
 
-              <Typography sx={{ fontSize: 13, fontWeight: 300, color: berwazColors.mutedDark, lineHeight: 1.7 }}>
+              <Typography sx={{ fontSize: 13, fontWeight: 400, color: berwazColors.mutedDark, lineHeight: 1.7 }}>
                 {review.review}
               </Typography>
 
@@ -124,11 +124,11 @@ export default function UserReviews() {
                   {review.media.map((item, i) => {
                     const isVideo = item.includes("/video/upload");
                     return isVideo ? (
-                      <video key={i} controls style={{ width: 90, height: 90, objectFit: "cover", borderRadius: "10px" }}>
+                      <video key={i} controls style={{ width: 90, height: 90, objectFit: "cover", borderRadius: 0 }}>
                         <source src={item} type="video/mp4" />
                       </video>
                     ) : (
-                      <img key={i} src={item} alt="review" style={{ width: 90, height: 90, objectFit: "cover", borderRadius: "10px" }} />
+                      <img key={i} src={item} alt="review" style={{ width: 90, height: 90, objectFit: "cover", borderRadius: 0 }} />
                     );
                   })}
                 </Box>

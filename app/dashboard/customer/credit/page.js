@@ -18,7 +18,7 @@ export default function CreditPage() {
         <Typography sx={{ fontSize: 32, color: berwazColors.accent, fontWeight: 500, marginBottom: "6px" }}>
           {formatMoney(0)}
         </Typography>
-        <Typography sx={{ fontSize: 12.5, fontWeight: 300, color: berwazColors.muted }}>
+        <Typography sx={{ fontSize: 12.5, fontWeight: 400, color: berwazColors.muted }}>
           {d.noCreditBalance}
         </Typography>
       </Box>

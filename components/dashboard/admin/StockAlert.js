@@ -24,12 +24,12 @@ export default function StockAlert({ count }) {
         flexWrap: "wrap",
         marginBottom: "20px",
         padding: "14px 18px",
-        borderRadius: "16px",
-        background: "#F6EEE4",
+        borderRadius: 0,
+        background: "#F3EDE3",
         border: "1px solid #EEDFCD",
       }}
     >
-      <Typography sx={{ fontSize: 12.5, color: "#96683A", lineHeight: 1.5 }}>
+      <Typography sx={{ fontSize: 12.5, color: "#B4561A", lineHeight: 1.5 }}>
         {a.alert.replace("{n}", String(count))}
       </Typography>
       <Box
@@ -38,10 +38,10 @@ export default function StockAlert({ count }) {
         sx={{
           height: 34,
           padding: "0 16px",
-          borderRadius: "17px",
+          borderRadius: 0,
           border: "1px solid #E2CBAE",
           background: "transparent",
-          color: "#96683A",
+          color: "#B4561A",
           fontSize: 12,
           whiteSpace: "nowrap",
           cursor: "pointer",

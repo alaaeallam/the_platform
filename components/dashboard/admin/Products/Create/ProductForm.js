@@ -272,10 +272,11 @@ const ProductForm = ({ formData, setFormData, onSubmit, isEdit = false }) => {
             sx={{
               height: 46,
               padding: "0 28px",
-              borderRadius: "23px",
+              borderRadius: 0,
               border: "none",
               background: berwazColors.accent,
               color: berwazColors.paper,
+              fontWeight: 700,
               fontSize: 13.5,
               cursor: loading ? "default" : "pointer",
               opacity: loading ? 0.7 : 1,

@@ -59,10 +59,11 @@ export default function CouponsTable() {
           sx={{
             height: 44,
             padding: "0 22px",
-            borderRadius: "22px",
+            borderRadius: 0,
             border: "none",
             background: berwazColors.accent,
             color: berwazColors.paper,
+            fontWeight: 700,
             fontSize: 13,
             cursor: "pointer",
             whiteSpace: "nowrap",
@@ -95,7 +96,7 @@ export default function CouponsTable() {
           >
             {a.empty.coupons}
           </Typography>
-          <Typography sx={{ fontSize: 12.5, fontWeight: 300, color: berwazColors.muted, lineHeight: 1.6, textAlign: "center", maxWidth: 320 }}>
+          <Typography sx={{ fontSize: 12.5, fontWeight: 400, color: berwazColors.muted, lineHeight: 1.6, textAlign: "center", maxWidth: 320 }}>
             {a.emptyBody}
           </Typography>
         </Box>
@@ -109,8 +110,8 @@ export default function CouponsTable() {
               key={coupon._id}
               sx={{
                 border: `1px solid ${berwazColors.border}`,
-                borderRadius: "18px",
-                background: "#FFFDFC",
+                borderRadius: 0,
+                background: "#FFFFFF",
                 padding: "16px 18px",
                 display: "flex",
                 gap: "16px",
@@ -123,7 +124,7 @@ export default function CouponsTable() {
                   sx={{
                     height: 32,
                     padding: "0 14px",
-                    borderRadius: "10px",
+                    borderRadius: 0,
                     background: berwazColors.blush,
                     color: berwazColors.accent,
                     fontSize: 12.5,
@@ -143,7 +144,7 @@ export default function CouponsTable() {
                   <Typography sx={{ fontSize: 13.5, color: berwazColors.ink }}>
                     {coupon.description || discountLabel(coupon)}
                   </Typography>
-                  <Typography sx={{ fontSize: 11.5, fontWeight: 300, color: berwazColors.mutedAlt }}>
+                  <Typography sx={{ fontSize: 11.5, fontWeight: 400, color: berwazColors.mutedAlt }}>
                     {coupon.used_count}/{coupon.usage_limit} {a.used}
                   </Typography>
                 </Box>
@@ -154,8 +155,8 @@ export default function CouponsTable() {
                   sx={{
                     height: 26,
                     padding: "0 12px",
-                    borderRadius: "13px",
-                    background: active ? "#EBF0EC" : "#F0EDE8",
+                    borderRadius: 0,
+                    background: active ? "#EBF0EC" : "#F3EDE3",
                     color: active ? "#4F6B58" : berwazColors.muted,
                     fontSize: 11.5,
                     display: "flex",
@@ -171,8 +172,8 @@ export default function CouponsTable() {
                   sx={{
                     height: 34,
                     padding: "0 16px",
-                    borderRadius: "17px",
-                    border: `1px solid ${berwazColors.borderAlt}`,
+                    borderRadius: 0,
+                    border: `2px solid ${berwazColors.borderAlt}`,
                     background: "transparent",
                     color: berwazColors.ink,
                     fontSize: 12,
@@ -190,8 +191,8 @@ export default function CouponsTable() {
                   sx={{
                     height: 34,
                     padding: "0 16px",
-                    borderRadius: "17px",
-                    border: `1px solid ${berwazColors.borderAlt}`,
+                    borderRadius: 0,
+                    border: `2px solid ${berwazColors.borderAlt}`,
                     background: "transparent",
                     color: berwazColors.ink,
                     fontSize: 12,
@@ -209,7 +210,7 @@ export default function CouponsTable() {
                   sx={{
                     height: 34,
                     padding: "0 14px",
-                    borderRadius: "17px",
+                    borderRadius: 0,
                     border: "none",
                     background: "transparent",
                     color: berwazColors.mutedAlt,

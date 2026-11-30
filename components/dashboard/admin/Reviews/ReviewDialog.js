@@ -205,7 +205,7 @@ const ReviewDialog = ({
 
                         objectFit: "cover",
 
-                        borderRadius: "12px",
+                        borderRadius: 0,
 
                         background: "#000",
                       }}
@@ -225,7 +225,7 @@ const ReviewDialog = ({
 
                         objectFit: "cover",
 
-                        borderRadius: "12px",
+                        borderRadius: 0,
 
                         border: "1px solid #eee",
                       }}
@@ -249,10 +249,10 @@ const ReviewDialog = ({
           onClick={onClose}
           variant="contained"
           sx={{
-            background: "#ff4d00",
+            background: "#17130F",
 
             "&:hover": {
-              background: "#e64500",
+              background: "#3E3731",
             },
           }}
         >

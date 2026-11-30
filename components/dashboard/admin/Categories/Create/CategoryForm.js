@@ -752,7 +752,7 @@ export default function CategoryForm({
               startIcon={<CloudUploadIcon />}
               sx={{
                 textTransform: "none",
-                borderRadius: "8px",
+                borderRadius: 0,
               }}
             >
               Upload Image
@@ -769,7 +769,7 @@ export default function CategoryForm({
                   width: "120px",
                   height: "120px",
                   objectFit: "cover",
-                  borderRadius: "8px",
+                  borderRadius: 0,
                   border: "1px solid #eee",
                 }}
               />
@@ -823,7 +823,7 @@ export default function CategoryForm({
                   sx={{
                     px: 2,
                     py: 1,
-                    borderRadius: "8px",
+                    borderRadius: 0,
                     cursor: "pointer",
                     border: "1px solid",
                     borderColor: selected ? "primary.main" : "#ddd",

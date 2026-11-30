@@ -159,10 +159,10 @@ const ProfileUpdate = () => {
                 padding: "0 20px",
                 fontSize: 12.5,
                 color: berwazColors.mutedDark,
-                border: `1px solid ${berwazColors.borderAlt}`,
-                borderRadius: "19px",
+                border: `2px solid ${berwazColors.borderAlt}`,
+                borderRadius: 0,
                 cursor: "pointer",
-                "&:hover": { borderColor: "#C79BA9" },
+                "&:hover": { borderColor: "#17130F" },
               }}
             >
               Upload photo

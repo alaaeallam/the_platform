@@ -14,8 +14,8 @@ import DashboardHeader from "@/components/dashboard/customer/DashboardHeader";
 import StockAlert from "@/components/dashboard/admin/StockAlert";
 
 function stockStyle(stock) {
-  if (stock === 0) return { bg: "#F3E3E4", fg: berwazColors.accent };
-  if (stock <= 6) return { bg: "#F6EEE4", fg: "#96683A" };
+  if (stock === 0) return { bg: "#F3EDE3", fg: berwazColors.accent };
+  if (stock <= 6) return { bg: "#F3EDE3", fg: "#B4561A" };
   return { bg: "#EBF0EC", fg: "#4F6B58" };
 }
 
@@ -106,10 +106,11 @@ export default function ListTable() {
             sx={{
               height: 44,
               padding: "0 22px",
-              borderRadius: "22px",
+              borderRadius: 0,
               border: "none",
               background: berwazColors.accent,
               color: berwazColors.paper,
+              fontWeight: 700,
               fontSize: 13,
               cursor: "pointer",
               whiteSpace: "nowrap",
@@ -136,7 +137,7 @@ export default function ListTable() {
           sx={{
             boxSizing: "border-box",
             height: 40,
-            borderRadius: "20px",
+            borderRadius: 0,
             background: berwazColors.neutralSectionAlt,
             display: "flex",
             alignItems: "center",
@@ -175,8 +176,8 @@ export default function ListTable() {
               key={p._id}
               sx={{
                 border: `1px solid ${berwazColors.border}`,
-                borderRadius: "18px",
-                background: "#FFFDFC",
+                borderRadius: 0,
+                background: "#FFFFFF",
                 padding: "14px 18px",
                 display: "flex",
                 gap: "16px",
@@ -190,16 +191,16 @@ export default function ListTable() {
                     width: 50,
                     height: 62,
                     flex: "0 0 auto",
-                    borderRadius: "11px",
+                    borderRadius: 0,
                     overflow: "hidden",
-                    background: image ? undefined : "repeating-linear-gradient(135deg, #E9DDD7 0 8px, #F4ECE8 8px 16px)",
+                    background: image ? undefined : "repeating-linear-gradient(135deg, #F3EDE3 0 8px, #F3EDE3 8px 16px)",
                   }}
                 >
                   {image && <img src={image} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
                 </Box>
                 <Box sx={{ minWidth: 0, display: "flex", flexDirection: "column", gap: "5px" }}>
                   <Typography sx={{ fontSize: 14, color: berwazColors.ink }}>{p.name}</Typography>
-                  <Typography sx={{ fontSize: 11.5, fontWeight: 300, color: berwazColors.muted }}>
+                  <Typography sx={{ fontSize: 11.5, fontWeight: 400, color: berwazColors.muted }}>
                     {category ? `${category} · ` : ""}
                     {p.soldCount || 0} {a.sold}
                   </Typography>
@@ -209,7 +210,7 @@ export default function ListTable() {
                 <Typography sx={{ fontSize: 13.5, color: berwazColors.accent, fontWeight: 500, whiteSpace: "nowrap" }}>
                   {formatMoney(p.special_price || p.price)}
                 </Typography>
-                <Box sx={{ height: 26, padding: "0 12px", borderRadius: "13px", background: st.bg, color: st.fg, fontSize: 11.5, display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>
+                <Box sx={{ height: 26, padding: "0 12px", borderRadius: 0, background: st.bg, color: st.fg, fontSize: 11.5, display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>
                   {p._stock === 0 ? a.outStock : `${p._stock} ${a.inStock}`}
                 </Box>
                 <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -219,7 +220,7 @@ export default function ListTable() {
                         component="button"
                         disabled={busyId === p._id}
                         onClick={() => adjustStock(p, -1)}
-                        sx={{ width: 34, height: 34, borderRadius: "17px", border: `1px solid ${berwazColors.borderAlt}`, background: "transparent", color: berwazColors.mutedDark, fontSize: 15, cursor: "pointer", "&:hover": { borderColor: berwazColors.borderStrong } }}
+                        sx={{ width: 34, height: 34, borderRadius: 0, border: `2px solid ${berwazColors.borderAlt}`, background: "transparent", color: berwazColors.mutedDark, fontSize: 15, cursor: "pointer", "&:hover": { borderColor: berwazColors.borderStrong } }}
                       >
                         −
                       </Box>
@@ -227,7 +228,7 @@ export default function ListTable() {
                         component="button"
                         disabled={busyId === p._id}
                         onClick={() => adjustStock(p, 1)}
-                        sx={{ width: 34, height: 34, borderRadius: "17px", border: `1px solid ${berwazColors.borderAlt}`, background: "transparent", color: berwazColors.mutedDark, fontSize: 15, cursor: "pointer", "&:hover": { borderColor: berwazColors.borderStrong } }}
+                        sx={{ width: 34, height: 34, borderRadius: 0, border: `2px solid ${berwazColors.borderAlt}`, background: "transparent", color: berwazColors.mutedDark, fontSize: 15, cursor: "pointer", "&:hover": { borderColor: berwazColors.borderStrong } }}
                       >
                         +
                       </Box>
@@ -236,7 +237,7 @@ export default function ListTable() {
                   <Box
                     component="button"
                     onClick={() => router.push(`/dashboard/admin/products/edit?id=${p._id}`)}
-                    sx={{ height: 34, padding: "0 16px", borderRadius: "17px", border: `1px solid ${berwazColors.borderAlt}`, background: "transparent", color: berwazColors.ink, fontSize: 12, whiteSpace: "nowrap", cursor: "pointer", fontFamily: "inherit", "&:hover": { borderColor: berwazColors.borderStrong } }}
+                    sx={{ height: 34, padding: "0 16px", borderRadius: 0, border: `2px solid ${berwazColors.borderAlt}`, background: "transparent", color: berwazColors.ink, fontSize: 12, whiteSpace: "nowrap", cursor: "pointer", fontFamily: "inherit", "&:hover": { borderColor: berwazColors.borderStrong } }}
                   >
                     {a.edit}
                   </Box>
@@ -246,7 +247,7 @@ export default function ListTable() {
                     sx={{
                       height: 34,
                       padding: "0 14px",
-                      borderRadius: "17px",
+                      borderRadius: 0,
                       border: "none",
                       background: "transparent",
                       color: berwazColors.mutedAlt,

@@ -20,7 +20,7 @@ export const orderDetailsStyles = {
 
     border: "1px solid #eee",
 
-    borderRadius: "18px",
+    borderRadius: 0,
 
     padding: "25px",
 
@@ -58,17 +58,17 @@ export const orderDetailsStyles = {
 
     fontSize: "24px",
 
-    color: "#ff4d00",
+    color: "#17130F",
 
     mt: 2,
   },
 
   statusBadge: {
-    background: "#fff3eb",
+    background: "#F3EDE3",
 
-    color: "#ff4d00",
+    color: "#17130F",
 
-    borderRadius: "30px",
+    borderRadius: 0,
 
     padding: "6px 14px",
 
@@ -100,7 +100,7 @@ export const orderDetailsStyles = {
 
     height: "95px",
 
-    borderRadius: "12px",
+    borderRadius: 0,
 
     objectFit: "cover",
 
@@ -116,7 +116,7 @@ export const orderDetailsStyles = {
   },
 
   priceText: {
-    color: "#ff4d00",
+    color: "#17130F",
 
     fontWeight: 700,
 
@@ -134,7 +134,7 @@ export const orderDetailsStyles = {
   infoBox: {
     border: "1px solid #f1f1f1",
 
-    borderRadius: "14px",
+    borderRadius: 0,
 
     padding: "18px",
 
@@ -170,16 +170,16 @@ export const orderDetailsStyles = {
   },
 
   updateBtn: {
-    background: "#ff4d00",
+    background: "#17130F",
 
     textTransform: "none",
 
-    borderRadius: "10px",
+    borderRadius: 0,
 
     height: "40px",
 
     "&:hover": {
-      background: "#e64500",
+      background: "#3E3731",
     },
   },
 };

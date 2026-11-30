@@ -17,11 +17,11 @@ const LABEL_KEY = { pending: "new", processing: "preparing", shipped: "shipped",
 const ADVANCE_NEXT = { pending: "processing", processing: "shipped", shipped: "delivered" };
 
 const STATUS_STYLE = {
-  pending: { bg: "#F3E3E4", fg: "#8C5A6E" },
-  processing: { bg: "#F6EEE4", fg: "#96683A" },
-  shipped: { bg: "#EBF0EC", fg: "#4F6B58" },
-  delivered: { bg: "#F0EDE8", fg: "#5C4F49" },
-  cancelled: { bg: "#F2E7E9", fg: "#7A4C5F" },
+  pending: { bg: "#F2C230", fg: "#17130F" },
+  processing: { bg: "#7FC6CE", fg: "#17130F" },
+  shipped: { bg: "#B9A4D9", fg: "#17130F" },
+  delivered: { bg: "#9CC5A1", fg: "#17130F" },
+  cancelled: { bg: "#F08DB4", fg: "#17130F" },
 };
 
 // Variants store attributes as [{attribute, value}] without populating `attribute`,
@@ -111,10 +111,11 @@ export default function AdminOrders() {
           sx={{
             height: 44,
             padding: "0 22px",
-            borderRadius: "22px",
+            borderRadius: 0,
             border: "none",
             background: berwazColors.accent,
             color: berwazColors.paper,
+            fontWeight: 700,
             fontSize: 13,
             cursor: "pointer",
             whiteSpace: "nowrap",
@@ -150,7 +151,7 @@ export default function AdminOrders() {
                   flex: "0 0 auto",
                   height: 38,
                   padding: "0 16px",
-                  borderRadius: "19px",
+                  borderRadius: 0,
                   border: `1px solid ${on ? berwazColors.accent : berwazColors.borderAlt}`,
                   background: on ? berwazColors.accent : "transparent",
                   color: on ? berwazColors.paper : berwazColors.mutedDark,
@@ -173,7 +174,7 @@ export default function AdminOrders() {
           sx={{
             boxSizing: "border-box",
             height: 40,
-            borderRadius: "20px",
+            borderRadius: 0,
             background: berwazColors.neutralSectionAlt,
             display: "flex",
             alignItems: "center",
@@ -208,32 +209,32 @@ export default function AdminOrders() {
           const next = ADVANCE_NEXT[order.order_status];
           const phoneHref = callHref(order);
           return (
-            <Box key={order._id} sx={{ border: `1px solid ${berwazColors.border}`, borderRadius: "18px", background: "#FFFDFC", padding: "18px" }}>
+            <Box key={order._id} sx={{ border: `2px solid ${berwazColors.ink}`, borderRadius: 0, background: "#FFFFFF", padding: "18px" }}>
               <Box
                 sx={{
                   display: "flex",
                   gap: "12px",
                   paddingBottom: "14px",
-                  borderBottom: "1px solid #F6EEEA",
+                  borderBottom: "1px solid #F3EDE3",
                   flexDirection: { xs: "column", sm: "row" },
                   alignItems: { xs: "flex-start", sm: "center" },
                   justifyContent: "space-between",
                 }}
               >
                 <Box sx={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
-                  <Typography sx={{ fontSize: 12.5, color: "#5C4F49", letterSpacing: "0.04em" }}>#{order.order_number}</Typography>
-                  <Typography sx={{ fontSize: 13.5, color: berwazColors.ink }}>{order.shipping?.name || order.user?.name || "—"}</Typography>
-                  <Typography sx={{ fontSize: 12, fontWeight: 300, color: berwazColors.mutedAlt }}>
+                  <Typography sx={{ fontSize: 13, fontWeight: 700, color: "#3E3731", letterSpacing: "0.04em" }}>#{order.order_number}</Typography>
+                  <Typography sx={{ fontSize: 15, fontWeight: 600, color: berwazColors.ink }}>{order.shipping?.name || order.user?.name || "—"}</Typography>
+                  <Typography sx={{ fontSize: 12, fontWeight: 400, color: berwazColors.mutedAlt }}>
                     {order.shipping?.city || ""}
                     {order.shipping?.city ? " · " : ""}
                     {new Date(order.createdAt).toLocaleDateString()}
                   </Typography>
                 </Box>
                 <Box sx={{ display: "flex", alignItems: "center", gap: "14px" }}>
-                  <Box sx={{ height: 26, padding: "0 12px", borderRadius: "13px", background: st.bg, color: st.fg, fontSize: 11.5, display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>
+                  <Box sx={{ height: 28, padding: "0 12px", border: "2px solid #17130F", background: st.bg, color: st.fg, fontSize: 12, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>
                     {a.status[LABEL_KEY[order.order_status]] || order.order_status}
                   </Box>
-                  <Typography sx={{ fontSize: 14, color: berwazColors.accent, fontWeight: 500, whiteSpace: "nowrap" }}>
+                  <Typography sx={{ fontSize: 17, color: berwazColors.ink, fontWeight: 700, whiteSpace: "nowrap" }}>
                     {formatMoney(order.total_amount)}
                   </Typography>
                 </Box>
@@ -250,21 +251,21 @@ export default function AdminOrders() {
                           width: 54,
                           height: 68,
                           flex: "0 0 auto",
-                          borderRadius: "11px",
+                          borderRadius: 0,
                           overflow: "hidden",
-                          background: image ? undefined : "repeating-linear-gradient(135deg, #E9DDD7 0 8px, #F4ECE8 8px 16px)",
+                          background: image ? undefined : "repeating-linear-gradient(135deg, #F3EDE3 0 8px, #F3EDE3 8px 16px)",
                         }}
                       >
                         {image && <img src={image} alt={item?.product?.name || ""} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
                       </Box>
                       <Box sx={{ flex: "1 1 auto", minWidth: 0, display: "flex", flexDirection: "column", gap: "5px" }}>
-                        <Typography sx={{ fontSize: 14, color: berwazColors.ink }}>{item?.product?.name}</Typography>
-                        <Typography sx={{ fontSize: 12, fontWeight: 300, color: berwazColors.muted }}>
+                        <Typography sx={{ fontFamily: "var(--font-instrument), serif", fontSize: 21, lineHeight: 1.1, color: berwazColors.ink }}>{item?.product?.name}</Typography>
+                        <Typography sx={{ fontSize: 12, fontWeight: 400, color: berwazColors.muted }}>
                           {size ? `${a.size} ${size} · ` : ""}
                           {a.qty} {item.quantity}
                         </Typography>
                       </Box>
-                      <Typography sx={{ fontSize: 13, color: "#5C4F49", whiteSpace: "nowrap" }}>{formatMoney(item.total)}</Typography>
+                      <Typography sx={{ fontSize: 13, color: "#3E3731", whiteSpace: "nowrap" }}>{formatMoney(item.total)}</Typography>
                     </Box>
                   );
                 })}
@@ -274,7 +275,7 @@ export default function AdminOrders() {
                 sx={{
                   paddingTop: "16px",
                   marginTop: "14px",
-                  borderTop: "1px solid #F6EEEA",
+                  borderTop: "1px solid #F3EDE3",
                   display: "flex",
                   gap: "14px",
                   flexDirection: { xs: "column", sm: "row" },
@@ -282,7 +283,7 @@ export default function AdminOrders() {
                   justifyContent: "space-between",
                 }}
               >
-                <Typography sx={{ fontSize: 12, fontWeight: 300, color: berwazColors.mutedAlt, lineHeight: 1.5 }}>
+                <Typography sx={{ fontSize: 12, fontWeight: 400, color: berwazColors.mutedAlt, lineHeight: 1.5 }}>
                   {a.notes[order.order_status]}
                 </Typography>
                 <Box sx={{ display: "flex", gap: "10px" }}>
@@ -295,10 +296,11 @@ export default function AdminOrders() {
                         flex: { xs: "1 1 0", sm: "0 0 auto" },
                         height: 42,
                         padding: "0 20px",
-                        borderRadius: "21px",
+                        borderRadius: 0,
                         border: "none",
                         background: berwazColors.accent,
                         color: berwazColors.paper,
+                        fontWeight: 700,
                         fontSize: 12.5,
                         whiteSpace: "nowrap",
                         cursor: "pointer",
@@ -318,8 +320,8 @@ export default function AdminOrders() {
                       flex: { xs: "1 1 0", sm: "0 0 auto" },
                       height: 42,
                       padding: "0 20px",
-                      borderRadius: "21px",
-                      border: `1px solid ${berwazColors.borderAlt}`,
+                      borderRadius: 0,
+                      border: `2px solid ${berwazColors.borderAlt}`,
                       background: "transparent",
                       color: berwazColors.ink,
                       fontSize: 12.5,
