@@ -1,5 +1,6 @@
 // Import authentication providers
 import CredentialsProvider from "next-auth/providers/credentials";
+import GoogleProvider from "next-auth/providers/google";
 
 
 
@@ -14,11 +15,21 @@ export const authOptions = {
   },
 
   providers: [
+    // Google sign-in is enabled whenever its OAuth keys are configured.
+    ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ? [
+          GoogleProvider({
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+          }),
+        ]
+      : []),
     CredentialsProvider({
       async authorize(credentials) {
         await dbConnect();
 
-        const { email, password } = credentials;
+        const email = String(credentials?.email || "").trim().toLowerCase();
+        const password = credentials?.password || "";
 
         const user = await User.findOne({ email });
 
@@ -43,21 +54,24 @@ export const authOptions = {
   ],
 
   callbacks: {
-    async signIn({ user }) {
+    async signIn({ user, account }) {
       await dbConnect();
+      const email = String(user?.email || "").toLowerCase();
+      if (!email) return false;
 
-      const { email } = user;
-
-      let dbUser = await User.findOne({ email });
-
-      if (!dbUser) {
-        await User.create({
-          email,
-          name: user?.name,
-          image: user?.image,
-        });
+      // Google sign-in: create the customer on first visit. Existing users
+      // (including admins migrated from the old site) are matched by email.
+      if (account?.provider === "google") {
+        const dbUser = await User.findOne({ email });
+        if (!dbUser) {
+          await User.create({
+            email,
+            name: user?.name || "",
+            profile_image: user?.image || undefined,
+            user_type: "customer",
+          });
+        }
       }
-
       return true;
     },
 
@@ -65,7 +79,7 @@ export const authOptions = {
     async jwt({ token }) {
       await dbConnect();
 
-      const userByEmail = await User.findOne({ email: token.email });
+      const userByEmail = await User.findOne({ email: String(token.email || "").toLowerCase() });
 
       if (userByEmail) {
         userByEmail.password = undefined;

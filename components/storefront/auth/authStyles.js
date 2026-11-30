@@ -4,7 +4,7 @@ const displayFont =
   "var(--font-instrument), var(--font-amiri), 'Instrument Serif', 'Amiri', serif";
 
 export const dialogPaperSx = {
-  borderRadius: "24px",
+  borderRadius: 0,
   background: berwazColors.paper,
   padding: "26px 24px 30px",
 };
@@ -62,7 +62,7 @@ export const labelSx = {
 export const inputSx = {
   "& .MuiOutlinedInput-root": {
     height: 50,
-    borderRadius: "14px",
+    borderRadius: 0,
     background: berwazColors.paper,
     fontSize: 14,
     color: berwazColors.ink,
@@ -74,7 +74,7 @@ export const inputSx = {
 
 export const primaryBtnSx = {
   height: 52,
-  borderRadius: "26px",
+  borderRadius: 0,
   background: berwazColors.accent,
   color: berwazColors.paper,
   fontSize: 14,
@@ -108,7 +108,7 @@ export const trustRowSx = {
   display: "flex",
   gap: "14px",
   background: berwazColors.neutralSection,
-  borderRadius: "18px",
+  borderRadius: 0,
   padding: "14px 16px",
   marginBottom: "20px",
 };

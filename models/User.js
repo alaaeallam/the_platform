@@ -14,9 +14,9 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
     },
 
+    // Absent for accounts that only sign in with Google.
     password: {
       type: String,
-      required: true,
     },
 
     user_type: {

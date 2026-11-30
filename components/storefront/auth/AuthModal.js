@@ -5,6 +5,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { useLocale } from "@/context/LocaleContext";
 import { berwazColors } from "../theme";
+import GoogleButton from "./GoogleButton";
 import {
   dialogPaperSx,
   backdropSx,
@@ -50,6 +51,8 @@ export default function AuthModal({ open, onClose, setEmail, email, onContinue, 
             {a.safeguarded}
           </Typography>
         </Box>
+
+        <GoogleButton />
 
         <Typography sx={labelSx}>{a.emailOrPhone}</Typography>
         <TextField

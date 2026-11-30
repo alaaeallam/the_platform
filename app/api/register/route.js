@@ -51,13 +51,11 @@ export async function POST(req) {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // 6️⃣ Save user
-    const user = await User.create({
+    await User.create({
       name: finalName,
       email,
       password: hashedPassword,
     });
-
-    console.log("User saved:", user);
 
     // 7️⃣ Success response
     return NextResponse.json(

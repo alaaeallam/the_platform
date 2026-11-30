@@ -77,6 +77,8 @@ const en = {
   alsoLike: "You may also like",
 
   auth: {
+    google: "Continue with Google",
+    or: "or",
     back: "Back",
     safeguarded: "All data is safeguarded",
     signInRegister: "Sign in / Register",

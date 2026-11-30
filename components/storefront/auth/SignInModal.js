@@ -9,6 +9,8 @@ import { signIn } from "next-auth/react";
 import toast from "react-hot-toast";
 import { useLocale } from "@/context/LocaleContext";
 import { berwazColors } from "../theme";
+import GoogleButton from "./GoogleButton";
+import { afterLoginPath } from "./redirect";
 import {
   dialogPaperSx,
   backdropSx,
@@ -50,7 +52,9 @@ export default function SignInModal({ open, onClose, onBack }) {
         toast.error(result.error);
       } else {
         toast.success("Login successful");
-        router.push("/");
+        const next = afterLoginPath();
+        if (next) router.push(next);
+        else router.refresh();
         onClose();
       }
     } catch {
@@ -81,6 +85,10 @@ export default function SignInModal({ open, onClose, onBack }) {
         </Box>
 
         <Typography sx={titleSx}>{a.signInTitle}</Typography>
+
+        <Box sx={{ mt: "14px" }}>
+          <GoogleButton />
+        </Box>
 
         <Typography sx={labelSx}>{a.email}</Typography>
         <TextField fullWidth name="email" value={formData.email} onChange={handleChange} sx={inputSx} />

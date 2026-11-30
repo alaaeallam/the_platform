@@ -28,7 +28,7 @@ export async function PUT(req) {
     const { currentPassword, newPassword } = body;
 
     // ✅ Basic validation
-    if (!currentPassword || !newPassword) {
+    if (!newPassword) {
       return NextResponse.json(
         { message: "All fields are required" },
         { status: 400 }
@@ -52,30 +52,31 @@ export async function PUT(req) {
       );
     }
 
-    // ✅ Check current password
-    const isMatch = await bcrypt.compare(
-      currentPassword,
-      user.password
-    );
+    // Accounts created with Google have no password yet — they may set
+    // one without "current password" (they're already signed in).
+    if (user.password) {
+      if (!currentPassword) {
+        return NextResponse.json(
+          { message: "All fields are required" },
+          { status: 400 }
+        );
+      }
 
-    if (!isMatch) {
-      return NextResponse.json(
-        { message: "Current password is incorrect" },
-        { status: 400 }
-      );
-    }
+      const isMatch = await bcrypt.compare(currentPassword, user.password);
+      if (!isMatch) {
+        return NextResponse.json(
+          { message: "Current password is incorrect" },
+          { status: 400 }
+        );
+      }
 
-    // ✅ Prevent same password reuse
-    const isSamePassword = await bcrypt.compare(
-      newPassword,
-      user.password
-    );
-
-    if (isSamePassword) {
-      return NextResponse.json(
-        { message: "New password must be different" },
-        { status: 400 }
-      );
+      const isSamePassword = await bcrypt.compare(newPassword, user.password);
+      if (isSamePassword) {
+        return NextResponse.json(
+          { message: "New password must be different" },
+          { status: 400 }
+        );
+      }
     }
 
     // ✅ Hash new password

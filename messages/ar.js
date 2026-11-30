@@ -76,6 +76,8 @@ const ar = {
   alsoLike: "قد يعجبك أيضاً",
 
   auth: {
+    google: "المتابعة باستخدام Google",
+    or: "أو",
     back: "رجوع",
     safeguarded: "جميع بياناتك محمية",
     signInRegister: "تسجيل الدخول / إنشاء حساب",
