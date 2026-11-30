@@ -1,9 +1,19 @@
-
 /** @type {import('next').NextConfig} */
-import config from "./config.js"; // Import configuration values from the config.js file
+import config from "./config.js";
+
+// Security headers for every response.
+const securityHeaders = [
+  // don't let other sites frame the store/admin (clickjacking)
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+];
 
 const nextConfig = {
-  /* config options here */
+  poweredByHeader: false,
 
   experimental: {
     serverActions: {
@@ -12,48 +22,30 @@ const nextConfig = {
   },
 
   images: {
-    domains: ["upload.wikimedia.org"],
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "i.pravatar.cc",
-      },
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
-      },
-
-      {
-        protocol: "https",
-        hostname: "picsum.photos",
-      },
+      { protocol: "https", hostname: "res.cloudinary.com" },
+      { protocol: "https", hostname: "upload.wikimedia.org" },
+      { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
+
+  // Only values that are safe to ship to the browser belong here — anything
+  // listed is inlined into client JavaScript wherever it's referenced.
+  // Server secrets (DB_URI, NEXTAUTH_SECRET, CLOUDINARY_API_SECRET, …) are
+  // read from process.env at runtime instead.
   env: {
-    DB_URI: config.DB_URI, // Database connection URI
-    NEXTAUTH_SECRET: config.NEXTAUTH_SECRET, // Secret key for NextAuth authentication
-    API: config.API, // Base API URL
-
-    CLOUDINARY_CLOUD_NAME: config.CLOUDINARY_CLOUD_NAME, // Cloudinary cloud name for image storage
-    CLOUDINARY_API_KEY: config.CLOUDINARY_API_KEY, // Cloudinary API key
-    CLOUDINARY_API_SECRET: config.CLOUDINARY_API_SECRET, // Cloudinary API secret
-    CLIENT_URL: config.CLIENT_URL, // Base client URL
-    GOOGLE_API_KEY: config.GOOGLE_API_KEY, // Google API key for integrations
-
-    GOOGLE_CLIENT_ID: config.GOOGLE_CLIENT_ID, // Google OAuth Client ID
-    GOOGLE_CLIENT_SECRET: config.GOOGLE_CLIENT_SECRET, // Google OAuth Client Secret
-
-    GMAIL_USER: config.GMAIL_USER,
-    GMAIL_APP_PASS: config.GMAIL_APP_PASS,
-
-  
+    API: config.API, // public base URL of this site's API
   },
 
-   reactCompiler: true,
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // the admin service worker must always be revalidated so updates ship
+      { source: "/admin-sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] },
+    ];
+  },
+
+  reactCompiler: true,
 };
 
 export default nextConfig;

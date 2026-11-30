@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import dbConnect from "@/utils/dbConnect";
 import Category from "@/models/Category";
 // registers the model used by .populate("filterAttributes") on cold starts
@@ -20,6 +21,9 @@ async function getCategoryDepth(categoryId, depth = 0) {
 
 // GET single category
 export async function GET(request, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
     const { id } = await params;
@@ -43,6 +47,9 @@ export async function GET(request, { params }) {
 
 // PUT update category
 export async function PUT(request, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
     const body = await request.json();
@@ -112,6 +119,9 @@ export async function PUT(request, { params }) {
 
 // DELETE category and its children
 export async function DELETE(request, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
     const { id } = await params;

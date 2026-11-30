@@ -13,7 +13,6 @@ export async function PUT(req) {
     // ✅ Get session
     const session = await getServerSession(authOptions);
 
-    console.log("👤 Session:", session);
 
     if (!session?.user?._id) {
       return NextResponse.json(

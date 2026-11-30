@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import dbConnect from "@/utils/dbConnect";
 import User from "@/models/User";
@@ -7,13 +8,15 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/utils/authOptions";
 
 export async function PUT(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
     // ✅ Get session
     const session = await getServerSession(authOptions);
 
-    console.log("👤 Session:", session);
 
     if (!session?.user?._id) {
       return NextResponse.json(

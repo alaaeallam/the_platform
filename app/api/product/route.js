@@ -11,12 +11,13 @@ export async function GET(req) {
     const { searchParams } = new URL(req.url);
 
     const page = parseInt(searchParams.get("page")) || 1;
-    const limit = parseInt(searchParams.get("limit")) || 10;
+    const limit = Math.min(Math.max(parseInt(searchParams.get("limit")) || 10, 1), 200);
     const slug = searchParams.get("category"); // ✅ GET CATEGORY SLUG
 
     const skip = (page - 1) * limit;
 
-    let filter = {}; // ✅ FILTER OBJECT
+    // Public listing: only published products.
+    let filter = { status: "active" };
 
     // 🔥 CATEGORY FILTER LOGIC
     if (slug) {

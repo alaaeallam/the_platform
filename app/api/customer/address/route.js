@@ -13,7 +13,6 @@ export async function GET() {
       authOptions
     );
 
-    console.log("👤 Session:", session);
 
     // ✅ Unauthorized check
     if (!session?.user?._id) {
@@ -57,7 +56,6 @@ export async function POST(req) {
       authOptions
     );
 
-    console.log("👤 Session:", session);
 
     // ✅ Unauthorized check
     if (!session?.user?._id) {

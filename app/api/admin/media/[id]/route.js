@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import dbConnect from "@/utils/dbConnect";
 import Media from "@/models/Media";
@@ -15,6 +16,9 @@ cloudinary.config({
 });
 
 export async function DELETE(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 

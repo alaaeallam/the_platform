@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import dbConnect from "@/utils/dbConnect";
 import Order from "@/models/Order";
@@ -8,6 +9,9 @@ import { getSoldCounts } from "@/utils/soldStats";
 import { productStock, isLowStock } from "@/utils/productStats";
 
 export async function GET() {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 

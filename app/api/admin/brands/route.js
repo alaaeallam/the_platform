@@ -1,9 +1,13 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import dbConnect from "@/utils/dbConnect";
 import Brand from "@/models/Brand";
 
 // ================= GET ALL BRANDS =================
 export async function GET() {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
@@ -24,15 +28,15 @@ export async function GET() {
 
 // ================= CREATE BRAND =================
 export async function POST(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
     const body = await req.json();
 
 
-  console.log("body===>", body)
-
-    
     // 🔥 Prevent duplicate slug
     const existing = await Brand.findOne({ slug: body.slug });
     if (existing) {

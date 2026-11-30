@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 
 import dbConnect from "@/utils/dbConnect";
@@ -7,6 +8,9 @@ import ProductRating from "@/models/productRating";
 import Product from "@/models/Product";
 
 export async function PUT(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 

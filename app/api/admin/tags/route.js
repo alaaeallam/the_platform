@@ -1,11 +1,15 @@
 // app/api/admin/tags/route.js
 
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import dbConnect from "@/utils/dbConnect";
 import Tag from "@/models/Tag";
 
 // ================= GET ALL TAGS =================
 export async function GET() {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
@@ -24,6 +28,9 @@ export async function GET() {
 
 // ================= CREATE TAG =================
 export async function POST(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 

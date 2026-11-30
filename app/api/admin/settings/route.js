@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/utils/authOptions";
@@ -10,6 +11,9 @@ async function requireAdmin() {
 }
 
 export async function GET() {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const session = await requireAdmin();
     if (!session) {
@@ -27,6 +31,9 @@ export async function GET() {
 }
 
 export async function PUT(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const session = await requireAdmin();
     if (!session) {

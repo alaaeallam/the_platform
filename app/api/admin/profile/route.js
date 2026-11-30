@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import dbConnect from "@/utils/dbConnect";
 import User from "@/models/User";
@@ -7,13 +8,15 @@ import { authOptions } from "@/utils/authOptions";
 
 // ================= GET PROFILE =================
 export async function GET() {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
     // ✅ get session properly
     const session = await getServerSession(authOptions);
 
-    console.log("👤 Session:", session);
 
     // ✅ check auth
     if (!session?.user?._id) {
@@ -49,13 +52,15 @@ export async function GET() {
 
 // ================= UPDATE PROFILE =================
 export async function PUT(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
     // ✅ get session properly
     const session = await getServerSession(authOptions);
 
-    console.log("👤 Session:", session);
 
     if (!session?.user?._id) {
       return NextResponse.json(
@@ -69,7 +74,6 @@ export async function PUT(req) {
     const body = await req.json();
 
 
-    console.log("body-----<", body)
     const { name, email, phone, profile_image } = body;
 
     // ✅ validation
@@ -107,8 +111,6 @@ export async function PUT(req) {
 
     await user.save();
 
-
- console.log("user",user)
 
     return NextResponse.json({
       success: true,

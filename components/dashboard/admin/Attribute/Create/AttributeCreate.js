@@ -99,7 +99,7 @@ export default function AttributeCreate() {
     if (!form.slug) newErrors.slug = "Slug is required";
 
     // 🔥 validate values
-    if (form.type === "select" && form.values.length === 0) {
+    if ((form.type === "select" || form.type === "color" || form.isVariant !== false) && form.values.length === 0) {
       newErrors.values = "At least one value is required";
     }
 
@@ -189,7 +189,7 @@ export default function AttributeCreate() {
           />
 
           {/* 🔥 VALUES */}
-          {form.type === "select" && (
+          {(form.type === "select" || form.type === "color" || form.isVariant !== false) && (
             <>
               <Typography mt={2}>Values</Typography>
 

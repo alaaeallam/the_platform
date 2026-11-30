@@ -134,7 +134,7 @@ export default function AttributeEdit() {
     if (!form.name) newErrors.name = "Name is required";
     if (!form.slug) newErrors.slug = "Slug is required";
 
-    if (form.type === "select") {
+    if ((form.type === "select" || form.type === "color" || form.isVariant !== false)) {
       const validValues = form.values.filter(
         (v) => v.value && v.label
       );
@@ -232,7 +232,7 @@ export default function AttributeEdit() {
           />
 
           {/* 🔥 VALUES */}
-          {form.type === "select" && (
+          {(form.type === "select" || form.type === "color" || form.isVariant !== false) && (
             <>
               <Typography mt={2}>Values</Typography>
 

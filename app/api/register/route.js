@@ -13,7 +13,15 @@ export async function POST(req) {
 
 
  
-    const { email, password } = body;
+    const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+    const password = typeof body?.password === "string" ? body.password : "";
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) {
+      return NextResponse.json({ err: "Please enter a valid email address" }, { status: 400 });
+    }
+    if (password.length > 128) {
+      return NextResponse.json({ err: "Password is too long" }, { status: 400 });
+    }
 
     const finalName = email
       .split("@")[0]

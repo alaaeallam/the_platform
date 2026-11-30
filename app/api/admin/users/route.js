@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/utils/authOptions";
@@ -12,6 +13,9 @@ async function requireAdmin() {
 // GET — with ?email=, search registered accounts by email (for promoting a
 // customer to admin). Without it, list current admins.
 export async function GET(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const session = await requireAdmin();
     if (!session) {
@@ -41,6 +45,9 @@ export async function GET(req) {
 
 // POST — promote an existing registered account to admin.
 export async function POST(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const session = await requireAdmin();
     if (!session) {

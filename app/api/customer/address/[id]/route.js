@@ -8,8 +8,13 @@ import { authOptions } from "@/utils/authOptions";
 export async function GET(req, { params }) {
   try {
     await dbConnect();
+    const session = await getServerSession(authOptions);
+    if (!session?.user?._id) {
+      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    }
     const { id } = await params;
-    const address = await Address.findById(id).populate("user_id");
+    // owner-only, and never expose the linked user document
+    const address = await Address.findOne({ _id: id, user_id: session.user._id });
 
     if (!address) {
       return NextResponse.json(
@@ -47,7 +52,6 @@ export async function PUT(req, { params }) {
     // ✅ Get session
     const session = await getServerSession(authOptions);
 
-    console.log("👤 Session:", session);
 
     // ✅ Unauthorized check
     if (!session?.user?._id) {
@@ -118,8 +122,12 @@ export async function PUT(req, { params }) {
 export async function DELETE(req, { params }) {
   try {
     await dbConnect();
+    const session = await getServerSession(authOptions);
+    if (!session?.user?._id) {
+      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    }
     const { id } = await params;
-    const deletedAddress = await Address.findByIdAndDelete(id);
+    const deletedAddress = await Address.findOneAndDelete({ _id: id, user_id: session.user._id });
 
     if (!deletedAddress) {
       return NextResponse.json(

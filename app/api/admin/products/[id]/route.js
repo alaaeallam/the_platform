@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 
@@ -6,6 +7,9 @@ import Product from "@/models/Product";
 import ProductVariant from "@/models/ProductVariant";
 // ================= GET SINGLE PRODUCT =================
 export async function GET(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
@@ -32,7 +36,6 @@ export async function GET(req, { params }) {
       );
     }
 
-    console.log("product=====>", product);
     return NextResponse.json(product);
   } catch (error) {
     return NextResponse.json(
@@ -92,6 +95,9 @@ function sanitizeProductUpdate(body) {
 }
 
 export async function PUT(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
@@ -144,6 +150,9 @@ export async function PUT(req, { params }) {
 
 // ================= DELETE PRODUCT =================
 export async function DELETE(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 

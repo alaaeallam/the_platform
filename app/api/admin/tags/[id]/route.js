@@ -1,5 +1,6 @@
 // app/api/admin/tags/[id]/route.js
 
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 
@@ -8,6 +9,9 @@ import Tag from "@/models/Tag";
 
 // ================= GET SINGLE TAG =================
 export async function GET(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
@@ -34,6 +38,9 @@ export async function GET(req, { params }) {
 
 // ================= UPDATE TAG =================
 export async function PUT(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
@@ -74,6 +81,9 @@ export async function PUT(req, { params }) {
 
 // ================= DELETE TAG =================
 export async function DELETE(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 

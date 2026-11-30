@@ -73,8 +73,8 @@ export async function GET(req, { params }) {
 
     // 🔥 PRODUCT
     const product = await Product.findOne({
-      slug,
-     // status: "active",
+      slug: String(slug),
+      status: "active", // drafts / inactive products aren't public
     })
       .populate("media")
       .populate("brand_id")
@@ -95,19 +95,11 @@ export async function GET(req, { params }) {
     // 🔥 VARIANTS
     const variants = await ProductVariant.find({
       product: product._id,
-     // status: "active",
+      status: "active", // inactive variants aren't offered
     })
       .populate("media")
       .populate("attributes.attribute")
       .lean();
-
-    
-     console.log({
-      success: true,
-      product,
-      variants,
-    })
-    
     return NextResponse.json({
       success: true,
       product,

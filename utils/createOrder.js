@@ -10,12 +10,33 @@ import { computeTotals } from "@/utils/cartTotals";
 //
 // Throws an Error with a user-facing message on any validation failure
 // (empty cart, missing shipping fields, unknown product, out of stock).
-export async function createOrderFromItems({ items, shipping, userId }) {
-  if (!items?.length) {
+const MAX_QTY = 50;
+const MAX_LINES = 50;
+const clean = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+/**
+ * @param {object}  opts
+ * @param {boolean} [opts.requireActive=true] only published products can be
+ *   ordered (store checkout). Admin-created orders pass false.
+ */
+export async function createOrderFromItems({ items, shipping: rawShipping, userId, requireActive = true }) {
+  if (!Array.isArray(items) || !items.length) {
     throw new Error("Cart is empty");
   }
-  if (!shipping?.name || !shipping?.phone || !shipping?.city || !shipping?.address) {
+  if (items.length > MAX_LINES) {
+    throw new Error("Too many items in one order");
+  }
+  const shipping = {
+    name: clean(rawShipping?.name, 120),
+    phone: clean(rawShipping?.phone, 32),
+    city: clean(rawShipping?.city, 120),
+    address: clean(rawShipping?.address, 500),
+  };
+  if (!shipping.name || !shipping.phone || !shipping.city || !shipping.address) {
     throw new Error("Name, phone, city and address are required");
+  }
+  if (!/^[+\d][\d\s()-]{6,}$/.test(shipping.phone)) {
+    throw new Error("Please enter a valid phone number");
   }
 
   // Re-validate every item against the DB — never trust client-sent prices.
@@ -23,14 +44,28 @@ export async function createOrderFromItems({ items, shipping, userId }) {
   const priced = [];
 
   for (const line of items) {
-    const qty = Number(line.qty) || 1;
+    // ids must be plain ObjectId strings (blocks {"$ne": …} style payloads)
+    const isId = (v) => typeof v === "string" && /^[a-f0-9]{24}$/i.test(v);
+    if (!isId(line.productId) || (line.variantId != null && line.variantId !== "" && !isId(line.variantId))) {
+      throw new Error("Invalid item in cart");
+    }
+    const qty = Number(line.qty);
+    if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) {
+      throw new Error(`Invalid quantity for ${line.name || "an item"}`);
+    }
     let unitPrice = null;
     let special = 0;
 
     if (line.variantId) {
       const variant = await ProductVariant.findById(line.variantId);
-      if (!variant) {
+      if (!variant || String(variant.product) !== String(line.productId)) {
         throw new Error(`Product variant not found (${line.variantId})`);
+      }
+      if (requireActive) {
+        const parent = await Product.findById(variant.product).select("status");
+        if (!parent || parent.status !== "active" || variant.status === "inactive") {
+          throw new Error(`${line.name || "An item"} is no longer available`);
+        }
       }
       if ((variant.stock ?? 0) < qty) {
         throw new Error(`Not enough stock for ${line.name || "an item"}`);
@@ -41,6 +76,12 @@ export async function createOrderFromItems({ items, shipping, userId }) {
       const product = await Product.findById(line.productId);
       if (!product) {
         throw new Error(`Product not found (${line.productId})`);
+      }
+      if (requireActive && product.status !== "active") {
+        throw new Error(`${product.name || "An item"} is no longer available`);
+      }
+      if (product.manage_stock && typeof product.qty === "number" && product.qty < qty) {
+        throw new Error(`Not enough stock for ${product.name || "an item"}`);
       }
       unitPrice = product.price;
       special = product.special_price || 0;

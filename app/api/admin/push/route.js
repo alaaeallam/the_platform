@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/utils/authOptions";
@@ -21,6 +22,9 @@ function validSubscription(sub) {
 
 // Turn order notifications on for this device.
 export async function POST(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   const session = await requireAdmin();
   if (!session) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
@@ -47,6 +51,9 @@ export async function POST(req) {
 
 // Turn them off for this device.
 export async function DELETE(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   const session = await requireAdmin();
   if (!session) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 

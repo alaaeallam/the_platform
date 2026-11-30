@@ -52,8 +52,11 @@ const VariantPage = () => {
 
     const generated = combos.map((combo) => {
       // 🔥 base SKU from attributes
-      let baseSku = combo
-        .map((c) => String(c.value).toUpperCase())
+      // SKUs are unique store-wide, so prefix with a short product code
+      // (two products can share the same sizes).
+      const productCode = String(productId || "").slice(-6).toUpperCase();
+      let baseSku = [productCode, ...combo.map((c) => String(c.value).toUpperCase().replace(/[^A-Z0-9.]+/g, ""))]
+        .filter(Boolean)
         .join("-");
 
       let finalSku = baseSku;

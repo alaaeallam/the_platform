@@ -247,6 +247,14 @@ export default function ListTable() {
                   </Box>
                   <Box
                     component="button"
+                    title="Sizes / options (variants)"
+                    onClick={() => router.push(`/dashboard/admin/products/variants?id=${p._id}`)}
+                    sx={{ height: 34, padding: "0 14px", borderRadius: 0, border: `2px solid ${berwazColors.borderAlt}`, background: "transparent", color: berwazColors.ink, fontSize: 12, whiteSpace: "nowrap", cursor: "pointer", fontFamily: "inherit", "&:hover": { borderColor: berwazColors.borderStrong } }}
+                  >
+                    Sizes{p.variants?.length ? ` · ${p.variants.length}` : ""}
+                  </Box>
+                  <Box
+                    component="button"
                     onClick={() => handleDelete(p._id)}
                     sx={{
                       height: 34,

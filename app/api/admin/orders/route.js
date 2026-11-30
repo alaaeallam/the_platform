@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/utils/authOptions";
@@ -21,6 +22,9 @@ async function requireAdmin() {
 }
 
 export async function GET() {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
@@ -67,6 +71,9 @@ export async function GET() {
 // instead of checking out on the site themselves. Same price/stock
 // re-validation and delivery-zone pricing as guest checkout.
 export async function POST(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const session = await requireAdmin();
     if (!session) {
@@ -79,7 +86,7 @@ export async function POST(req) {
     const items = Array.isArray(body?.items) ? body.items : [];
     const shipping = body?.shipping || {};
 
-    const { order, orderNumber, total } = await createOrderFromItems({ items, shipping });
+    const { order, orderNumber, total } = await createOrderFromItems({ items, shipping, requireActive: false });
 
     return NextResponse.json({ success: true, orderId: order._id, orderNumber, total }, { status: 201 });
   } catch (error) {

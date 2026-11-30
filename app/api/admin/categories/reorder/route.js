@@ -1,8 +1,12 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import dbConnect from "@/utils/dbConnect";
 import Category from "@/models/Category";
 import { NextResponse } from "next/server";
 
 export async function POST(request) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
     const { updates } = await request.json();

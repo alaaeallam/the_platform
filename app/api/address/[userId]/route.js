@@ -1,3 +1,4 @@
+import { requireSelfOrAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 
 import dbConnect from "@/utils/dbConnect";
@@ -9,6 +10,9 @@ export async function GET(req, { params }) {
     await dbConnect();
 
     const { userId } = await params;
+    // Only the customer themself (or an admin) may read this.
+    const auth = await requireSelfOrAdmin(userId);
+    if (auth.response) return auth.response;
 
       
     // 🔥 FETCH USER ADDRESSES

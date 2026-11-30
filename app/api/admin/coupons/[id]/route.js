@@ -1,5 +1,6 @@
 // app/api/admin/coupons/[id]/route.js
 
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 
 import dbConnect from "@/utils/dbConnect";
@@ -7,6 +8,9 @@ import Coupon from "@/models/Coupon";
 
 // ================= GET SINGLE =================
 export async function GET(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
     const { id } = await params;
@@ -27,6 +31,9 @@ export async function GET(req, { params }) {
 
 // ================= UPDATE =================
 export async function PUT(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
@@ -51,6 +58,9 @@ export async function PUT(req, { params }) {
 
 // ================= DELETE =================
 export async function DELETE(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
     const { id } = await params;

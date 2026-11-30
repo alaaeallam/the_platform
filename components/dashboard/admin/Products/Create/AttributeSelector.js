@@ -112,7 +112,7 @@ const AttributeSelector = ({ onChange, value }) => {
           <Box key={attr._id}>
             <FieldLabel>{attr.name}</FieldLabel>
 
-            {(attr.type === "select" || attr.type === "color") && (
+            {(attr.type === "select" || attr.type === "color" || attr.values?.some((v) => v?.value)) && (
               <Box sx={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "8px" }}>
                 {attr.values.map((v) => (
                   <Chip
@@ -126,7 +126,7 @@ const AttributeSelector = ({ onChange, value }) => {
               </Box>
             )}
 
-            {(attr.type === "text" || attr.type === "number") && (
+            {(attr.type === "text" || attr.type === "number") && !attr.values?.some((v) => v?.value) && (
               <Box sx={{ marginTop: "8px", maxWidth: 260 }}>
                 <PillInput
                   type={attr.type === "number" ? "number" : "text"}

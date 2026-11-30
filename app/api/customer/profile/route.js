@@ -13,7 +13,6 @@ export async function GET() {
     // ✅ get session properly
     const session = await getServerSession(authOptions);
 
-    console.log("👤 Session:", session);
 
     // ✅ check auth
     if (!session?.user?._id) {
@@ -55,7 +54,6 @@ export async function PUT(req) {
     // ✅ get session properly
     const session = await getServerSession(authOptions);
 
-    console.log("👤 Session:", session);
 
     if (!session?.user?._id) {
       return NextResponse.json(
@@ -69,7 +67,6 @@ export async function PUT(req) {
     const body = await req.json();
 
 
-    console.log("body-----<", body)
     const { name, email, phone, profile_image } = body;
 
     // ✅ validation
@@ -107,8 +104,6 @@ export async function PUT(req) {
 
     await user.save();
 
-
- console.log("user",user)
 
     return NextResponse.json({
       success: true,

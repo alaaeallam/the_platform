@@ -1,9 +1,13 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import dbConnect from "@/utils/dbConnect";
 import ProductVariant from "@/models/ProductVariant";
 
 // ================= GET ALL VARIANTS (by productId) =================
 export async function GET(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
@@ -43,12 +47,14 @@ const normalizeAttributes = (attrs) =>
 
 // ================= CREATE VARIANTS =================
 export async function POST(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
     const body = await req.json();
 
-    console.log(body);
 
     const { productId, variants } = body;
 

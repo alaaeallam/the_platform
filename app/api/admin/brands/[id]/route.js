@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 
@@ -6,6 +7,9 @@ import Brand from "@/models/Brand";
 
 // ================= GET SINGLE BRAND =================
 export async function GET(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
@@ -38,6 +42,9 @@ export async function GET(req, { params }) {
 
 // ================= UPDATE BRAND =================
 export async function PUT(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
@@ -81,6 +88,9 @@ export async function PUT(req, { params }) {
 
 // ================= DELETE BRAND =================
 export async function DELETE(req, { params }) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 

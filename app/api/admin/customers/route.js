@@ -1,3 +1,4 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { toInternational } from "@/utils/phone";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
@@ -22,6 +23,9 @@ function normalizePhone(phone) {
 }
 
 export async function GET() {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     const session = await requireAdmin();
     if (!session) {

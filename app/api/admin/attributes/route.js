@@ -1,9 +1,13 @@
+import { denyUnlessAdmin } from "@/utils/apiAuth";
 import { NextResponse } from "next/server";
 import dbConnect from "@/utils/dbConnect";
 import Attribute from "@/models/Attribute";
 
 // ================= GET ALL ATTRIBUTES =================
 export async function GET() {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
@@ -20,6 +24,9 @@ export async function GET() {
 
 // ================= CREATE ATTRIBUTE =================
 export async function POST(req) {
+  const denied = await denyUnlessAdmin();
+  if (denied) return denied;
+
   try {
     await dbConnect();
 
