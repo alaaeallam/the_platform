@@ -37,7 +37,12 @@ export default function Header() {
   const { status } = useSession();
   const categories = useTopCategories();
   const items = useSelector((state) => state.guestCart.items);
-  const count = items.reduce((sum, i) => sum + (i.qty || 0), 0);
+  // The header hydrates inside a Suspense boundary, after the cart has been
+  // loaded from localStorage — only show the count once mounted so the
+  // first client render matches the server HTML.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const count = mounted ? items.reduce((sum, i) => sum + (i.qty || 0), 0) : 0;
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);

@@ -1,144 +1,98 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Typography } from "@mui/material";
-import { berwazColors } from "../theme";
+import { Box } from "@mui/material";
+import { berwazColors as c } from "../theme";
 
 const OTHER_AREA = "__other__";
 
-function FieldLabel({ children }) {
+const inputSx = (error) => ({
+  height: 52,
+  width: "100%",
+  boxSizing: "border-box",
+  border: `2px solid ${error ? c.magenta : c.ink}`,
+  background: c.white,
+  px: "16px",
+  font: "inherit",
+  fontSize: 16,
+  color: c.ink,
+  borderRadius: 0,
+  outline: "none",
+  "&:focus-visible": { boxShadow: `4px 4px 0 ${c.yellow}` },
+  "&::placeholder": { color: "#A59A8E" },
+});
+
+function Field({ id, label, error, errorText, full, children }) {
   return (
-    <Typography
-      component="span"
-      sx={{ fontSize: 10.5, letterSpacing: "0.16em", textTransform: "uppercase", color: berwazColors.muted }}
-    >
+    <Box sx={{ display: "flex", flexDirection: "column", gap: "8px", gridColumn: full ? "1 / -1" : "auto" }}>
+      <Box component="label" htmlFor={id} sx={{ fontSize: 14, fontWeight: 700 }}>{label}</Box>
       {children}
-    </Typography>
+      {error && <Box id={`${id}-err`} sx={{ fontSize: 13, fontWeight: 700, color: c.magenta }}>{errorText}</Box>}
+    </Box>
   );
 }
 
-function TextInput({ value, onChange, placeholder, error }) {
-  return (
-    <Box
-      component="input"
-      value={value}
-      onChange={onChange}
-      placeholder={placeholder}
-      sx={{
-        height: 50,
-        border: `1px solid ${error ? "#C0405A" : berwazColors.border}`,
-        borderRadius: "14px",
-        background: berwazColors.paper,
-        padding: "0 16px",
-        fontSize: 14,
-        color: berwazColors.ink,
-        outline: "none",
-        fontFamily: "inherit",
-        "&:focus": { borderColor: "#C79BA9" },
-      }}
-    />
-  );
-}
-
-export default function CheckoutForm({ t, values, onChange, errors, deliveryZones = [], lang }) {
-  const matchedZone = deliveryZones.find(
-    (z) => z.name_en === values.city || z.name_ar === values.city
-  );
-  const [otherMode, setOtherMode] = useState(
-    () => Boolean(values.city) && !matchedZone && deliveryZones.length > 0
-  );
-
-  const zoneLabel = (z) => (lang === "ar" && z.name_ar ? z.name_ar : z.name_en);
+export default function CheckoutForm({ t, values, onChange, errors, deliveryZones = [] }) {
+  const matchedZone = deliveryZones.find((z) => z.name_en === values.city || z.name_ar === values.city);
+  const [otherMode, setOtherMode] = useState(() => Boolean(values.city) && !matchedZone && deliveryZones.length > 0);
+  const required = "This field is required";
 
   const handleZoneSelect = (e) => {
     const val = e.target.value;
-    if (val === OTHER_AREA) {
-      setOtherMode(true);
-      onChange("city", "");
-    } else {
-      setOtherMode(false);
-      onChange("city", val);
-    }
+    setOtherMode(val === OTHER_AREA);
+    onChange("city", val === OTHER_AREA ? "" : val);
   };
 
-  return (
-    <Box sx={{ padding: "0 22px", display: "flex", flexDirection: "column", gap: "14px" }}>
-      <Box component="label" sx={{ display: "flex", flexDirection: "column", gap: "7px" }}>
-        <FieldLabel>{t.name}</FieldLabel>
-        <TextInput
-          value={values.name}
-          onChange={(e) => onChange("name", e.target.value)}
-          placeholder={t.namePh}
-          error={errors?.name}
-        />
-      </Box>
+  const text = (key, { label, placeholder, type = "text", autoComplete, full, inputMode }) => (
+    <Field id={`co-${key}`} label={label} error={errors?.[key]} errorText={required} full={full}>
+      <Box
+        component="input"
+        id={`co-${key}`}
+        type={type}
+        inputMode={inputMode}
+        autoComplete={autoComplete}
+        value={values[key]}
+        onChange={(e) => onChange(key, e.target.value)}
+        placeholder={placeholder}
+        aria-invalid={errors?.[key] || undefined}
+        aria-describedby={errors?.[key] ? `co-${key}-err` : undefined}
+        sx={inputSx(errors?.[key])}
+      />
+    </Field>
+  );
 
-      <Box component="label" sx={{ display: "flex", flexDirection: "column", gap: "7px" }}>
-        <FieldLabel>{t.phone}</FieldLabel>
-        <TextInput
-          value={values.phone}
-          onChange={(e) => onChange("phone", e.target.value)}
-          placeholder={t.phonePh}
-          error={errors?.phone}
-        />
-      </Box>
+  return (
+    <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: "20px" }}>
+      {text("name", { label: t.name, placeholder: t.namePh, autoComplete: "name" })}
+      {text("phone", { label: t.phone, placeholder: t.phonePh, type: "tel", inputMode: "tel", autoComplete: "tel" })}
 
       {deliveryZones.length > 0 && (
-        <Box component="label" sx={{ display: "flex", flexDirection: "column", gap: "7px" }}>
-          <FieldLabel>{t.area}</FieldLabel>
-          <Box
-            component="select"
-            value={otherMode ? OTHER_AREA : matchedZone ? values.city : ""}
-            onChange={handleZoneSelect}
-            sx={{
-              height: 50,
-              border: `1px solid ${errors?.city && !otherMode ? "#C0405A" : berwazColors.border}`,
-              borderRadius: "14px",
-              background: berwazColors.paper,
-              padding: "0 16px",
-              fontSize: 14,
-              color: berwazColors.ink,
-              outline: "none",
-              fontFamily: "inherit",
-              appearance: "none",
-              WebkitAppearance: "none",
-              "&:focus": { borderColor: "#C79BA9" },
-            }}
-          >
-            <option value="" disabled>
-              {t.areaPh}
-            </option>
-            {deliveryZones.map((z) => (
-              <option key={z.name_en} value={z.name_en}>
-                {zoneLabel(z)} — {z.fee} EGP
-              </option>
-            ))}
-            <option value={OTHER_AREA}>{t.areaOther}</option>
+        <Field id="co-area" label={t.area} error={errors?.city && !otherMode} errorText={required} full>
+          <Box sx={{ position: "relative" }}>
+            <Box
+              component="select"
+              id="co-area"
+              value={otherMode ? OTHER_AREA : matchedZone ? values.city : ""}
+              onChange={handleZoneSelect}
+              sx={{ ...inputSx(errors?.city && !otherMode), appearance: "none", WebkitAppearance: "none", pr: "44px", cursor: "pointer" }}
+            >
+              <option value="" disabled>{t.areaPh}</option>
+              {deliveryZones.map((z) => (
+                <option key={z.name_en} value={z.name_en}>
+                  {z.name_en} — {z.fee} EGP
+                </option>
+              ))}
+              <option value={OTHER_AREA}>{t.areaOther}</option>
+            </Box>
+            <Box aria-hidden sx={{ position: "absolute", right: 16, top: "50%", transform: "translateY(-50%)", pointerEvents: "none", fontSize: 12 }}>▼</Box>
           </Box>
-        </Box>
+        </Field>
       )}
 
-      {(otherMode || deliveryZones.length === 0) && (
-        <Box component="label" sx={{ display: "flex", flexDirection: "column", gap: "7px" }}>
-          <FieldLabel>{t.city}</FieldLabel>
-          <TextInput
-            value={values.city}
-            onChange={(e) => onChange("city", e.target.value)}
-            placeholder={t.cityPh}
-            error={errors?.city}
-          />
-        </Box>
-      )}
+      {(otherMode || deliveryZones.length === 0) &&
+        text("city", { label: t.city, placeholder: t.cityPh, autoComplete: "address-level2", full: deliveryZones.length > 0 })}
 
-      <Box component="label" sx={{ display: "flex", flexDirection: "column", gap: "7px" }}>
-        <FieldLabel>{t.address}</FieldLabel>
-        <TextInput
-          value={values.address}
-          onChange={(e) => onChange("address", e.target.value)}
-          placeholder={t.addressPh}
-          error={errors?.address}
-        />
-      </Box>
+      {text("address", { label: t.address, placeholder: t.addressPh, autoComplete: "street-address", full: true })}
     </Box>
   );
 }
