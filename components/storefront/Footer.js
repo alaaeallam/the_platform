@@ -9,10 +9,11 @@ import { useTopCategories } from "./useStoreData";
 import { useSiteSettings } from "./useSiteSettings";
 import { whatsappHref as waHref } from "@/utils/phone";
 import GlassStrip from "./ui/GlassStrip";
-import { FacebookIcon, InstagramIcon, WhatsappIcon } from "./ui/Icons";
+import { FacebookIcon, InstagramIcon, XIcon, WhatsappIcon } from "./ui/Icons";
 
 const FACEBOOK_URL = "https://www.facebook.com/berwaz.raniamaged";
 const INSTAGRAM_URL = "https://www.instagram.com/berwaz.rania/";
+const X_URL = "https://x.com/RaniaMaged18";
 
 const colTitle = {
   fontSize: 13,
@@ -74,6 +75,9 @@ export default function Footer() {
               </Box>
               <Box component="a" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Berwaz on Instagram" sx={socialBtn}>
                 <InstagramIcon size={18} />
+              </Box>
+              <Box component="a" href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="Rania Maged on X" sx={socialBtn}>
+                <XIcon size={16} />
               </Box>
               {whatsappHref && (
                 <Box component="a" href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Berwaz on WhatsApp" sx={socialBtn}>

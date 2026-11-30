@@ -76,3 +76,12 @@ export const WhatsappIcon = mk(
 );
 export const PlusIcon = mk(<path d="M12 5v14M5 12h14" />);
 export const MinusIcon = mk(<path d="M5 12h14" />);
+
+// X (formerly Twitter) logo — filled, not stroked
+export function XIcon({ size = 22, ...rest }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...rest}>
+      <path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z" />
+    </svg>
+  );
+}
