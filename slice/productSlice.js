@@ -73,7 +73,8 @@ export const updateProduct = createAsyncThunk(
       );
 
       if (!response.ok) {
-        throw new Error(`Failed to update product: ${response.status}`);
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.error || err.message || `Failed to update product: ${response.status}`);
       }
 
       const data = await response.json();

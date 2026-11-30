@@ -43,6 +43,54 @@ export async function GET(req, { params }) {
 }
 
 // ================= UPDATE PRODUCT =================
+// Only these fields can be changed from the admin product form.
+const OBJECT_ID = (v) => mongoose.Types.ObjectId.isValid(String(v?._id ?? v ?? ""));
+const toId = (v) => String(v?._id ?? v);
+const idList = (v) => (Array.isArray(v) ? v.filter(OBJECT_ID).map(toId) : undefined);
+const num = (v) => (v === "" || v === null || v === undefined ? undefined : Number(v));
+const plainObject = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : undefined);
+
+function sanitizeProductUpdate(body) {
+  const $set = {};
+  const $unset = {};
+  const put = (key, value) => {
+    if (value !== undefined && !(typeof value === "number" && Number.isNaN(value))) $set[key] = value;
+  };
+
+  for (const key of ["name", "name_ar", "slug", "sku", "description", "description_ar", "short_description"]) {
+    if (typeof body[key] === "string") put(key, body[key]);
+  }
+  if (["active", "inactive", "draft"].includes(body.status)) put("status", body.status);
+
+  put("price", num(body.price));
+  // an emptied "special price" means no sale price
+  if ("special_price" in body) put("special_price", num(body.special_price) ?? 0);
+  if ("qty" in body) {
+    const qty = num(body.qty) ?? 0;
+    put("qty", qty);
+    put("in_stock", qty > 0);
+  }
+  if (typeof body.manage_stock === "boolean") put("manage_stock", body.manage_stock);
+
+  // "" / null brand = no brand
+  if ("brand_id" in body) {
+    if (OBJECT_ID(body.brand_id)) put("brand_id", toId(body.brand_id));
+    else $unset.brand_id = 1;
+  }
+  put("category", idList(body.category));
+  put("tag_id", idList(body.tag_id));
+  put("attributes", idList(body.attributes));
+  put("media", idList(body.media));
+
+  put("attributeValues", plainObject(body.attributeValues));
+  put("customAttributes", plainObject(body.customAttributes));
+
+  const update = {};
+  if (Object.keys($set).length) update.$set = $set;
+  if (Object.keys($unset).length) update.$unset = $unset;
+  return update;
+}
+
 export async function PUT(req, { params }) {
   try {
     await dbConnect();
@@ -72,12 +120,19 @@ export async function PUT(req, { params }) {
       }
     }
 
-    const updatedProduct = await Product.findByIdAndUpdate(id, body, {
-      new: true,
+    const update = sanitizeProductUpdate(body);
+    const updatedProduct = await Product.findByIdAndUpdate(id, update, {
+      returnDocument: "after",
+      runValidators: true,
     });
+
+    if (!updatedProduct) {
+      return NextResponse.json({ message: "Product not found" }, { status: 404 });
+    }
 
     return NextResponse.json(updatedProduct);
   } catch (error) {
+    console.error("UPDATE PRODUCT ERROR:", error?.message);
     return NextResponse.json(
       { message: "Error updating product", error: error.message },
       { status: 500 },
