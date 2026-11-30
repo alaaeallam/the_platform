@@ -9,6 +9,7 @@ import { signOut } from "next-auth/react";
 import { useLocale } from "@/context/LocaleContext";
 import { berwazColors as c, displayFont } from "@/components/storefront/theme";
 import GlassStrip from "@/components/storefront/ui/GlassStrip";
+import AdminAppControls from "./AdminAppControls";
 import { MenuIcon, ArrowIcon } from "@/components/storefront/ui/Icons";
 import { fetchAdminOrders } from "@/slice/adminOrderSlice";
 import { fetchProducts } from "@/slice/productSlice";
@@ -207,6 +208,7 @@ function SidebarContent({ onNavigate }) {
       </Box>
 
       <Box sx={{ mt: "auto", p: "16px 22px 22px", borderTop: `1px solid ${c.lineDark}`, display: "flex", flexDirection: "column", gap: "10px" }}>
+        <AdminAppControls />
         <Box
           component={Link}
           href="/"

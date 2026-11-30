@@ -1,8 +1,10 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/utils/authOptions";
 import dbConnect from "@/utils/dbConnect";
 import { createOrderFromItems } from "@/utils/createOrder";
+import { notifyAdmins } from "@/utils/push";
+import { formatMoney } from "@/components/storefront/money";
 
 export async function POST(req) {
   try {
@@ -20,6 +22,19 @@ export async function POST(req) {
       shipping,
       userId: session?.user?._id,
     });
+
+    // Alert admins (push notification) after the response is sent,
+    // so the customer never waits on it.
+    const customer = String(shipping?.name || "").trim() || "A customer";
+    const city = String(shipping?.city || "").trim();
+    after(() =>
+      notifyAdmins({
+        title: `New order · ${formatMoney(total)}`,
+        body: `${customer}${city ? ` · ${city}` : ""} — #${orderNumber}`,
+        url: "/dashboard/admin/orders",
+        tag: `order-${orderNumber}`,
+      }),
+    );
 
     return NextResponse.json({ orderNumber, total }, { status: 201 });
   } catch (error) {
