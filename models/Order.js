@@ -74,11 +74,11 @@ const orderSchema = new mongoose.Schema(
       discount_amount: Number,
     },
 
-    // 🔥 PAYMENT — cash on delivery only
+    // 🔥 PAYMENT — cash on delivery; "card" only on legacy Stripe orders migrated from the old site
     payment_method: {
       type: String,
 
-      enum: ["cod"],
+      enum: ["cod", "card"],
 
       default: "cod",
     },
