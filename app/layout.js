@@ -1,22 +1,26 @@
-import { Instrument_Serif, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Providers from "./providers";
 
-// Loaded at the root so every section (storefront, admin, account) shares
-// the Berwaz type: Instrument Serif for display, Manrope for everything else.
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
+// Berwaz type, self-hosted (app/fonts, SIL OFL) so builds never depend on
+// downloading from Google Fonts: Instrument Serif for display, Manrope for
+// everything else. Loaded at the root so every section shares them.
+const instrument = localFont({
+  src: [
+    { path: "./fonts/instrument-serif-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-latin-400-italic.woff2", weight: "400", style: "italic" },
+  ],
   variable: "--font-instrument",
   display: "swap",
+  fallback: ["Georgia", "serif"],
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const manrope = localFont({
+  src: "./fonts/manrope-latin-variable.woff2",
+  weight: "200 800",
   variable: "--font-manrope",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata = {
