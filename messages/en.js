@@ -423,7 +423,7 @@ const en = {
     heroTitleA: "Every story deserves a",
     heroTitleB: "frame.",
     heroBody:
-      "Original cubist paintings, hand-painted bags and clothes, and custom portraits by Egyptian artist Rania Maged — each one outlined in bold lines and filled with colour, like stained glass.",
+      "Rania Maged is an Egypt-based visual artist and digital illustrator behind the original abstract paintings, handmade art and decor brand Berwaz. Blending folk-inspired motifs, expressive caricature, and bold color palettes, her work spans acrylic paintings on wood and canvas, custom portraits, and hand-painted lifestyle pieces—including bags, clothes, scarves, and porcelain  — each one outlined in bold lines and filled with colour.",
     heroCta: "Shop the collection",
     heroCta2: "Commission a portrait",
     heroCaptionTitle: "“Two of Us”",
