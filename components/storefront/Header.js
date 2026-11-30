@@ -33,7 +33,7 @@ export default function Header() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { t, lang, setLang } = useLocale();
+  const { t, lang } = useLocale();
   const { status } = useSession();
   const categories = useTopCategories();
   const items = useSelector((state) => state.guestCart.items);
@@ -64,25 +64,6 @@ export default function Header() {
     { key: "about", href: "/#about", label: t.bz.nav.about, active: false },
   ];
 
-  const langToggle = (
-    <Box
-      component="button"
-      onClick={() => setLang(lang === "ar" ? "en" : "ar")}
-      sx={{
-        height: 32,
-        px: "10px",
-        border: `1.5px solid ${c.ink}`,
-        background: "transparent",
-        color: c.ink,
-        fontSize: 13,
-        fontWeight: 700,
-        cursor: "pointer",
-        fontFamily: "inherit",
-      }}
-    >
-      {t.langLabel}
-    </Box>
-  );
 
   return (
     <>
@@ -184,7 +165,6 @@ export default function Header() {
 
           {/* Actions */}
           <Box sx={{ display: "flex", gap: "2px", alignItems: "center", justifySelf: "end" }}>
-            <Box sx={{ display: { xs: "none", md: "block" }, mr: "8px" }}>{langToggle}</Box>
             <Box component={Link} href="/category" aria-label={t.bz.a11y.search} sx={iconBtn}>
               <SearchIcon />
             </Box>
@@ -288,7 +268,6 @@ export default function Header() {
           >
             {t.bz.a11y.account}
           </Box>
-          {langToggle}
         </Box>
       </Drawer>
 

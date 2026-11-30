@@ -253,7 +253,7 @@ function SidebarContent({ onNavigate }) {
 }
 
 export default function CustomerSidebar() {
-  const { t, lang, setLang, dir } = useLocale();
+  const { t, lang, dir } = useLocale();
   const [open, setOpen] = useState(false);
   const compact = useMediaQuery("(max-width:1179px)");
 
@@ -324,24 +324,6 @@ export default function CustomerSidebar() {
           </Typography>
         </Box>
         <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <Box
-            component="button"
-            onClick={() => setLang(lang === "ar" ? "en" : "ar")}
-            sx={{
-              height: 36,
-              padding: "0 13px",
-              borderRadius: "18px",
-              border: `1px solid ${berwazColors.borderAlt}`,
-              background: "transparent",
-              color: berwazColors.mutedDark,
-              fontSize: 12,
-              whiteSpace: "nowrap",
-              cursor: "pointer",
-              fontFamily: "inherit",
-            }}
-          >
-            {t.langLabel}
-          </Box>
         </Box>
       </Box>
 

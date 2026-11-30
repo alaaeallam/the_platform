@@ -6,7 +6,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { berwazColors } from "@/components/storefront/theme";
 
 export default function DashboardHeader({ title, subtitle }) {
-  const { t, lang, setLang } = useLocale();
+  const { t, lang } = useLocale();
   const { data: session } = useSession();
 
   const userName = session?.user?.name || "";
@@ -43,26 +43,6 @@ export default function DashboardHeader({ title, subtitle }) {
       </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", gap: "12px", flex: "0 0 auto" }}>
-        <Box
-          component="button"
-          onClick={() => setLang(lang === "ar" ? "en" : "ar")}
-          sx={{
-            height: 38,
-            padding: "0 14px",
-            borderRadius: "19px",
-            border: `1px solid ${berwazColors.borderAlt}`,
-            background: "transparent",
-            color: berwazColors.mutedDark,
-            fontSize: 12,
-            letterSpacing: "0.06em",
-            whiteSpace: "nowrap",
-            cursor: "pointer",
-            fontFamily: "inherit",
-            "&:hover": { borderColor: berwazColors.borderStrong },
-          }}
-        >
-          {t.langLabel}
-        </Box>
         {userName && (
           <Box
             sx={{
