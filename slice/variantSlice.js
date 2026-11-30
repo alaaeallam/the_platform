@@ -9,7 +9,7 @@ export const fetchVariantsByProduct = createAsyncThunk(
   async (productId) => {
     try {
       const res = await fetch(
-        `${process.env.API}/admin/variants/product/${productId}`
+        `${process.env.API}/admin/variants?productId=${productId}`
       );
 
       if (!res.ok) {

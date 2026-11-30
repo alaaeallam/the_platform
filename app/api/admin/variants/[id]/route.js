@@ -83,14 +83,20 @@ export async function PUT(req, { params }) {
       }
     }
 
-    const updated = await ProductVariant.findByIdAndUpdate(
-      id,
-      {
-        ...body,
-        in_stock: body.stock > 0,
-      },
-      { new: true }
-    );
+    // only the fields an admin edits on the Sizes page
+    const update = {};
+    const num = (v) => (v === "" || v === null || v === undefined ? undefined : Number(v));
+    if (num(body.price) !== undefined && num(body.price) >= 0) update.price = num(body.price);
+    if ("special_price" in body) update.special_price = Math.max(0, num(body.special_price) || 0);
+    if ("stock" in body) {
+      update.stock = Math.max(0, Math.floor(num(body.stock) || 0));
+      update.in_stock = update.stock > 0;
+    }
+    if (["active", "inactive"].includes(body.status)) update.status = body.status;
+    if (typeof body.sku === "string" && body.sku.trim()) update.sku = body.sku.trim();
+    if (Array.isArray(body.media)) update.media = body.media.filter((m) => mongoose.Types.ObjectId.isValid(String(m?._id ?? m))).map((m) => String(m?._id ?? m));
+
+    const updated = await ProductVariant.findByIdAndUpdate(id, { $set: update }, { returnDocument: "after", runValidators: true });
 
     if (!updated) {
       return NextResponse.json(
