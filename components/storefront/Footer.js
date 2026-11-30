@@ -91,7 +91,7 @@ export default function Footer() {
 
           <Box sx={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: 15 }}>
             <Box component="span" sx={colTitle}>{t.bz.footerHelp}</Box>
-            <Box component={Link} href="/dashboard/customer" sx={footLink}>{L.track}</Box>
+            <Box component={Link} href="/track" sx={footLink}>{L.track}</Box>
             <Box component={Link} href="/cart" sx={footLink}>{L.bag}</Box>
             <Box component={Link} href="/dashboard/customer/profile" sx={footLink}>{L.account}</Box>
             {whatsappHref && (

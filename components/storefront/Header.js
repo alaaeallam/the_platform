@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
-import { useSession } from "next-auth/react";
-import { Box, Drawer } from "@mui/material";
+import { useSession, signOut } from "next-auth/react";
+import { Box, Drawer, Menu, MenuItem, Divider } from "@mui/material";
 import { useLocale } from "@/context/LocaleContext";
 import { berwazColors as c, displayFont } from "./theme";
 import { pickName } from "./i18n";
@@ -34,7 +34,10 @@ export default function Header() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { t, lang } = useLocale();
-  const { status } = useSession();
+  const { status, data: session } = useSession();
+  const isAdmin = session?.user?.user_type === "admin";
+  const firstName = (session?.user?.name || "").trim().split(/\s+/)[0];
+  const [menuAnchor, setMenuAnchor] = useState(null);
   const categories = useTopCategories();
   const items = useSelector((state) => state.guestCart.items);
   // The header hydrates inside a Suspense boundary, after the cart has been
@@ -53,8 +56,15 @@ export default function Header() {
   const activeCat = pathname === "/category" ? searchParams.get("cat") || "all" : null;
   const navCats = categories.slice(0, NAV_CATEGORY_LIMIT);
 
-  const openAccount = () => {
-    if (status === "authenticated") router.push("/dashboard/customer");
+  const accountLinks = [
+    { href: "/dashboard/customer", label: "My orders" },
+    { href: "/dashboard/customer/profile", label: "Profile" },
+    { href: "/dashboard/customer/addresses/list", label: "Addresses" },
+    ...(isAdmin ? [{ href: "/dashboard/admin", label: "Admin dashboard" }] : []),
+  ];
+
+  const openAccount = (e) => {
+    if (status === "authenticated") setMenuAnchor(e?.currentTarget || null);
     else setAuthOpen(true);
   };
 
@@ -177,6 +187,7 @@ export default function Header() {
               component="button"
               onClick={openAccount}
               aria-label={t.bz.a11y.account}
+              aria-haspopup={status === "authenticated" ? "menu" : "dialog"}
               sx={{ ...iconBtn, display: { xs: "none", md: "grid" } }}
             >
               <UserIcon />
@@ -252,29 +263,63 @@ export default function Header() {
             </Box>
           ))}
         </Box>
-        <Box sx={{ display: "flex", gap: "12px", alignItems: "center", p: "16px" }}>
-          <Box
-            component="button"
-            onClick={() => {
-              setDrawerOpen(false);
-              openAccount();
-            }}
-            sx={{
-              flex: 1,
-              height: 44,
-              border: `2px solid ${c.ink}`,
-              background: "transparent",
-              fontWeight: 700,
-              fontSize: 15,
-              cursor: "pointer",
-              fontFamily: "inherit",
-              color: c.ink,
-            }}
-          >
-            {t.bz.a11y.account}
+        <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", p: "16px" }}>
+          {status === "authenticated" ? (
+            <>
+              <Box sx={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: c.muted }}>
+                {firstName ? `Hi, ${firstName}` : "Your account"}
+              </Box>
+              {accountLinks.map((l) => (
+                <Box key={l.href} component={Link} href={l.href} sx={{ fontWeight: 700, fontSize: 17, color: c.ink, textDecoration: "none", py: "6px" }}>
+                  {l.label}
+                </Box>
+              ))}
+              <Box component="button" onClick={() => signOut({ callbackUrl: "/" })} sx={{ alignSelf: "flex-start", border: 0, background: "none", p: "6px 0", font: "inherit", fontSize: 15, color: c.muted, textDecoration: "underline", cursor: "pointer" }}>
+                Sign out
+              </Box>
+            </>
+          ) : (
+            <Box
+              component="button"
+              onClick={() => {
+                setDrawerOpen(false);
+                setAuthOpen(true);
+              }}
+              sx={{ height: 46, border: `2px solid ${c.ink}`, background: c.ink, color: c.bg, fontWeight: 700, fontSize: 15, cursor: "pointer", fontFamily: "inherit" }}
+            >
+              Sign in / Register
+            </Box>
+          )}
+          <Box component={Link} href="/track" sx={{ fontWeight: 700, fontSize: 15, color: c.ink, py: "6px" }}>
+            Track an order
           </Box>
         </Box>
       </Drawer>
+
+      <Menu
+        anchorEl={menuAnchor}
+        open={Boolean(menuAnchor)}
+        onClose={() => setMenuAnchor(null)}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        transformOrigin={{ vertical: "top", horizontal: "right" }}
+        slotProps={{ paper: { sx: { minWidth: 220, mt: "6px" } } }}
+      >
+        <Box sx={{ px: "16px", py: "8px", fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: c.muted }}>
+          {firstName ? `Hi, ${firstName}` : "Your account"}
+        </Box>
+        {accountLinks.map((l) => (
+          <MenuItem key={l.href} component={Link} href={l.href} onClick={() => setMenuAnchor(null)} sx={{ fontWeight: 600 }}>
+            {l.label}
+          </MenuItem>
+        ))}
+        <MenuItem component={Link} href="/track" onClick={() => setMenuAnchor(null)} sx={{ fontWeight: 600 }}>
+          Track an order
+        </MenuItem>
+        <Divider />
+        <MenuItem onClick={() => signOut({ callbackUrl: "/" })} sx={{ color: c.muted }}>
+          Sign out
+        </MenuItem>
+      </Menu>
 
       <AuthFlow open={authOpen} onClose={() => setAuthOpen(false)} />
     </>

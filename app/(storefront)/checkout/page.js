@@ -95,8 +95,10 @@ export default function CheckoutPage() {
             </Box>
           )}
           <Box sx={{ display: "flex", gap: "12px", flexWrap: "wrap", justifyContent: "center", mt: "8px" }}>
-            <Box component={Link} href="/category" sx={ui.btnPrimary}>{t.continueShopping}</Box>
-            <Box component={Link} href="/" sx={ui.btnSecondary}>{t.backHome}</Box>
+            {done.orderNumber && (
+              <Box component={Link} href={`/track?order=${encodeURIComponent(done.orderNumber)}`} sx={ui.btnPrimary}>Track this order</Box>
+            )}
+            <Box component={Link} href="/category" sx={done.orderNumber ? ui.btnSecondary : ui.btnPrimary}>{t.continueShopping}</Box>
           </Box>
         </Box>
       </Box>

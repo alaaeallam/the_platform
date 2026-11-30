@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 // Route protection.
 // - /api/admin/*        → admins only (JSON 401/403, no redirect)
 // - /dashboard/admin/*  → admins only (others go home)
-// - /dashboard/customer/* → signed-in customers
+// - /dashboard/customer/* → any signed-in user
 export const config = {
   matcher: [
     "/dashboard/customer/:path*",
@@ -32,9 +32,8 @@ export default withAuth(
       return NextResponse.redirect(new URL("/", req.url));
     }
 
-    if (pathname.startsWith("/dashboard/customer") && role !== "customer") {
-      return NextResponse.redirect(new URL("/", req.url));
-    }
+    // /dashboard/customer: any signed-in user (admins can see their own orders too);
+    // signed-out visitors are sent to /login by `authorized` below.
 
     return NextResponse.next();
   },

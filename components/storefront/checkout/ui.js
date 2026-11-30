@@ -9,7 +9,7 @@ import { MinusIcon, PlusIcon } from "../ui/Icons";
 const STEPS = ["Bag", "Details", "Done"];
 
 /** Page header shared by /cart and /checkout: breadcrumb, title, step bar. */
-export function CheckoutHead({ title, step, crumbs = [] }) {
+export function CheckoutHead({ title, step, crumbs = [], showSteps = true }) {
   return (
     <Box sx={{ background: c.sand, borderBottom: `2px solid ${c.ink}` }}>
       <Box sx={{ ...ui.container, py: { xs: "24px", md: "40px" }, display: "flex", justifyContent: "space-between", alignItems: { md: "flex-end" }, gap: "20px", flexDirection: { xs: "column", md: "row" } }}>
@@ -25,6 +25,7 @@ export function CheckoutHead({ title, step, crumbs = [] }) {
           </Box>
           <Box component="h1" sx={{ m: 0, fontFamily: displayFont, fontWeight: 400, fontSize: { xs: 44, md: 72 }, lineHeight: 1 }}>{title}</Box>
         </Box>
+        {showSteps && (
         <Box component="ol" aria-label="Checkout steps" sx={{ m: 0, p: 0, listStyle: "none", display: "flex", border: `2px solid ${c.ink}`, background: c.ink, gap: "2px", alignSelf: { xs: "stretch", md: "auto" } }}>
           {STEPS.map((label, i) => {
             const state = i < step ? "done" : i === step ? "current" : "todo";
@@ -52,6 +53,7 @@ export function CheckoutHead({ title, step, crumbs = [] }) {
             );
           })}
         </Box>
+        )}
       </Box>
     </Box>
   );
