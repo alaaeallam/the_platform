@@ -1,3 +1,4 @@
+import { toInternational } from "@/utils/phone";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/utils/authOptions";
@@ -16,7 +17,8 @@ async function requireAdmin() {
 // are grouped by phone (digits-only, so "010 123..." and "01012345..." merge)
 // since that's the one field every order reliably carries, unlike email.
 function normalizePhone(phone) {
-  return (phone || "").replace(/\D/g, "");
+  // "01555225553" and "+201555225553" are the same customer
+  return toInternational(phone);
 }
 
 export async function GET() {

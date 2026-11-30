@@ -1,5 +1,7 @@
 "use client";
 
+import { whatsappHref } from "@/utils/phone";
+
 import { useEffect, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { useLocale } from "@/context/LocaleContext";
@@ -8,8 +10,7 @@ import { formatMoney } from "@/components/storefront/money";
 import DashboardHeader from "@/components/dashboard/customer/DashboardHeader";
 
 function waLink(phone) {
-  const digits = (phone || "").replace(/\D/g, "");
-  return digits ? `https://wa.me/${digits}` : null;
+  return whatsappHref(phone);
 }
 
 export default function CustomersList() {

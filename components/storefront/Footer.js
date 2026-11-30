@@ -7,6 +7,7 @@ import { berwazColors as c, displayFont } from "./theme";
 import { pickName } from "./i18n";
 import { useTopCategories } from "./useStoreData";
 import { useSiteSettings } from "./useSiteSettings";
+import { whatsappHref as waHref } from "@/utils/phone";
 import GlassStrip from "./ui/GlassStrip";
 import { FacebookIcon, WhatsappIcon } from "./ui/Icons";
 
@@ -38,7 +39,7 @@ export default function Footer() {
   const { t, lang } = useLocale();
   const categories = useTopCategories().slice(0, 6);
   const { whatsappNumber } = useSiteSettings();
-  const whatsappHref = whatsappNumber ? `https://wa.me/${whatsappNumber}` : null;
+  const whatsappHref = waHref(whatsappNumber);
   const L = t.bz.footerLinks;
 
   return (

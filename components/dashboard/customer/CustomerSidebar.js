@@ -1,5 +1,7 @@
 "use client";
 
+import { whatsappHref as waHref } from "@/utils/phone";
+
 import { useEffect, useState } from "react";
 import { Box, Typography, Drawer, useMediaQuery } from "@mui/material";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
@@ -96,7 +98,7 @@ function SidebarContent({ onNavigate }) {
   };
 
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
-  const whatsappHref = whatsappNumber ? `https://wa.me/${whatsappNumber}` : "#";
+  const whatsappHref = waHref(whatsappNumber) || "#";
 
   const isOrdersHome = pathname === BASE;
 
