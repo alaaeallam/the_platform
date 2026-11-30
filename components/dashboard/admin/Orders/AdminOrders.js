@@ -98,8 +98,12 @@ export default function AdminOrders() {
           display: "flex",
           gap: "16px",
           flexWrap: "wrap",
-          alignItems: { xs: "stretch", md: "flex-start" },
+          alignItems: { xs: "flex-start", md: "flex-end" },
           justifyContent: "space-between",
+          rowGap: "16px",
+          mb: "24px",
+          // the title block brings its own bottom margin; the row handles spacing here
+          "& > :first-of-type > *": { mb: 0 },
         }}
       >
         <Box sx={{ flex: "1 1 auto", minWidth: 0 }}>
