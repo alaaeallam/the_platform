@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Box } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,6 +11,7 @@ import { computeTotals } from "@/utils/cartTotals";
 import { useSiteSettings } from "@/components/storefront/useSiteSettings";
 import { clearCart } from "@/slice/guestCartSlice";
 import CheckoutForm from "@/components/storefront/checkout/CheckoutForm";
+import CouponBox from "@/components/storefront/checkout/CouponBox";
 import { CheckoutHead, CheckoutLayout, SummaryCard } from "@/components/storefront/checkout/ui";
 import { ArrowIcon } from "@/components/storefront/ui/Icons";
 
@@ -26,7 +27,54 @@ export default function CheckoutPage() {
     (z) => z.name_en === values.city || z.name_ar === values.city
   );
   const effectiveDeliveryFee = matchedZone ? matchedZone.fee : deliveryFee;
-  const { subtotal, delivery, total } = computeTotals(items, effectiveDeliveryFee, freeDeliveryThreshold);
+  const { subtotal, delivery, total: totalBeforeDiscount } = computeTotals(items, effectiveDeliveryFee, freeDeliveryThreshold);
+  const [coupon, setCoupon] = useState(null); // { code, discount }
+  const [couponBusy, setCouponBusy] = useState(false);
+  const discount = coupon ? Math.min(coupon.discount, subtotal) : 0;
+  const total = Math.max(0, totalBeforeDiscount - discount);
+
+  const checkCoupon = async (code) => {
+    setCouponBusy(true);
+    try {
+      const res = await fetch("/api/coupons/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, subtotal }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return { error: data?.error || "This coupon code isn't valid" };
+      return { coupon: { code: data.code, discount: data.discount } };
+    } catch {
+      return { error: "Couldn't check the coupon. Please try again." };
+    } finally {
+      setCouponBusy(false);
+    }
+  };
+
+  const applyCoupon = async (code) => {
+    const result = await checkCoupon(code);
+    if (result.error) return result.error;
+    setCoupon(result.coupon);
+    return null;
+  };
+
+  // The bag can change (qty edits in another tab, etc.) — re-check the
+  // applied coupon whenever the subtotal moves so the preview stays honest.
+  useEffect(() => {
+    if (!coupon || !subtotal) return;
+    let cancelled = false;
+    checkCoupon(coupon.code).then((result) => {
+      if (cancelled) return;
+      if (result.error) {
+        setCoupon(null);
+        setPlaceError(result.error);
+      } else if (result.coupon.discount !== coupon.discount) {
+        setCoupon(result.coupon);
+      }
+    });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subtotal]);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [placeError, setPlaceError] = useState("");
@@ -61,11 +109,13 @@ export default function CheckoutPage() {
             name: i.name,
           })),
           shipping: values,
+          couponCode: coupon?.code || undefined,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
         setPlaceError(data?.error || "Something went wrong");
+        if (coupon && /coupon/i.test(data?.error || "")) setCoupon(null);
         return;
       }
       dispatch(clearCart());
@@ -141,7 +191,22 @@ export default function CheckoutPage() {
           </Box>
         }
         aside={
-          <SummaryCard lines={lines} subtotal={subtotal} delivery={delivery} total={total} note="By placing your order you agree to be contacted to confirm it by phone or WhatsApp.">
+          <SummaryCard
+            lines={lines}
+            subtotal={subtotal}
+            delivery={delivery}
+            discount={discount}
+            discountLabel={coupon ? `Discount (${coupon.code})` : undefined}
+            total={total}
+            beforeTotal={
+              <CouponBox
+                applied={coupon}
+                busy={couponBusy}
+                onApply={applyCoupon}
+                onRemove={() => setCoupon(null)}
+              />
+            }
+            note="By placing your order you agree to be contacted to confirm it by phone or WhatsApp.">
             {placeError && (
               <Box role="alert" sx={{ border: `2px solid ${c.magenta}`, color: c.magenta, fontWeight: 700, fontSize: 14, p: "10px 12px" }}>{placeError}</Box>
             )}

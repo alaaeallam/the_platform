@@ -3,6 +3,7 @@ import Product from "@/models/Product";
 import ProductVariant from "@/models/ProductVariant";
 import Settings from "@/models/Settings";
 import { computeTotals } from "@/utils/cartTotals";
+import { evaluateCoupon, redeemCoupon, releaseCoupon } from "@/utils/coupons";
 
 // Shared by guest COD checkout and admin-created (WhatsApp/phone) orders —
 // both must re-validate prices/stock server-side and price delivery from
@@ -19,7 +20,7 @@ const clean = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
  * @param {boolean} [opts.requireActive=true] only published products can be
  *   ordered (store checkout). Admin-created orders pass false.
  */
-export async function createOrderFromItems({ items, shipping: rawShipping, userId, requireActive = true }) {
+export async function createOrderFromItems({ items, shipping: rawShipping, userId, requireActive = true, couponCode }) {
   if (!Array.isArray(items) || !items.length) {
     throw new Error("Cart is empty");
   }
@@ -110,19 +111,33 @@ export async function createOrderFromItems({ items, shipping: rawShipping, userI
   );
   const deliveryFee = matchedZone ? matchedZone.fee : settings.delivery_fee;
 
-  const { subtotal, delivery, total } = computeTotals(
+  const { subtotal, delivery, total: totalBeforeDiscount } = computeTotals(
     priced,
     deliveryFee,
     settings.free_delivery_threshold
   );
 
+  // Coupon: validated against the server-computed subtotal, then its use is
+  // counted atomically so two orders can't both take the last redemption.
+  let coupon = null;
+  let discount = 0;
+  if (typeof couponCode === "string" && couponCode.trim()) {
+    ({ coupon, discount } = await evaluateCoupon({ code: couponCode, subtotal, userId }));
+    const ok = await redeemCoupon(coupon, userId);
+    if (!ok) throw new Error("This coupon has reached its usage limit");
+  }
+  const total = Math.max(0, totalBeforeDiscount - discount);
+
   const orderNumber = "ORD-" + Date.now();
 
-  const order = await Order.create({
+  let order;
+  try {
+    order = await Order.create({
     user: userId || undefined,
     items: orderItems,
     subtotal,
-    discount: 0,
+    discount,
+    coupon: coupon ? { code: coupon.code, discount_amount: discount } : undefined,
     tax: 0,
     shipping_charge: delivery,
     total_amount: total,
@@ -136,7 +151,11 @@ export async function createOrderFromItems({ items, shipping: rawShipping, userI
     payment_status: "pending",
     order_status: "pending",
     order_number: orderNumber,
-  });
+    });
+  } catch (err) {
+    if (coupon) await releaseCoupon(coupon, userId).catch(() => {});
+    throw err;
+  }
 
   // Update stock (only for line items that reference a real variant).
   for (const item of orderItems) {

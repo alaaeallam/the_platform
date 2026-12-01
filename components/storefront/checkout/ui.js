@@ -92,9 +92,9 @@ export function QtyStepper({ qty, onDec, onInc, label = "Quantity" }) {
   );
 }
 
-function Row({ label, value, strong }) {
+function Row({ label, value, strong, color }) {
   return (
-    <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px", fontSize: strong ? 18 : 15, fontWeight: strong ? 700 : 400, color: strong ? c.ink : c.body }}>
+    <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px", fontSize: strong ? 18 : 15, fontWeight: strong || color ? 700 : 400, color: color || (strong ? c.ink : c.body) }}>
       <span>{label}</span>
       <Box component="span" sx={{ textAlign: "end" }}>{value}</Box>
     </Box>
@@ -105,7 +105,7 @@ function Row({ label, value, strong }) {
  * Framed order summary. `lines` (optional) shows a compact item list;
  * `delivery` may be a number or a string such as "Calculated at checkout".
  */
-export function SummaryCard({ title = "Order summary", lines, subtotal, delivery, total, note, children }) {
+export function SummaryCard({ title = "Order summary", lines, subtotal, delivery, discount = 0, discountLabel, total, note, beforeTotal, children }) {
   return (
     <Box sx={{ border: `2px solid ${c.ink}`, background: c.white, boxShadow: `8px 8px 0 ${c.ink}` }}>
       <Box sx={{ px: "22px", py: "16px", borderBottom: `2px solid ${c.ink}`, background: c.yellow }}>
@@ -131,6 +131,10 @@ export function SummaryCard({ title = "Order summary", lines, subtotal, delivery
         )}
         <Row label="Subtotal" value={formatMoney(subtotal)} />
         <Row label="Delivery" value={typeof delivery === "number" ? (delivery === 0 ? "Free" : formatMoney(delivery)) : delivery} />
+        {discount > 0 && (
+          <Row label={discountLabel || "Discount"} value={`−${formatMoney(discount)}`} color={c.teal} />
+        )}
+        {beforeTotal}
         <Box sx={{ borderTop: `2px solid ${c.ink}`, pt: "14px" }}>
           <Row label="Total" value={total == null ? "—" : formatMoney(total)} strong />
         </Box>

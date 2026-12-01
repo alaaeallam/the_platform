@@ -21,6 +21,7 @@ export async function POST(req) {
       items,
       shipping,
       userId: session?.user?._id,
+      couponCode: typeof body?.couponCode === "string" ? body.couponCode : undefined,
     });
 
     // Alert admins (push notification) after the response is sent,

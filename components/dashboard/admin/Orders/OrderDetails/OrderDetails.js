@@ -131,6 +131,12 @@ export default function OrderDetailsPage() {
           ${order?.total_amount}
         </Typography>
 
+        {order?.discount > 0 && (
+          <Typography variant="body2" sx={{ color: "text.secondary" }}>
+            Coupon {order?.coupon?.code || ""} · −{order.discount} EGP
+          </Typography>
+        )}
+
         <Box sx={orderDetailsStyles.statusBadge}>{order?.order_status}</Box>
       </Box>
 
