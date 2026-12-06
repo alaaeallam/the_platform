@@ -28,7 +28,11 @@ export const metadata = {
   openGraph: {
     title: "Berwaz by Rania Maged",
     description: "Shop the collection and follow along on social media.",
-    images: ["/brand/berwaz-logo.png"],
+    images: [{ url: "/brand/og-cover.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/brand/og-cover.jpg"],
   },
 };
 
