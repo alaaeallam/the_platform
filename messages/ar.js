@@ -21,6 +21,9 @@ const ar = {
   addToBag: "أضيفي إلى الحقيبة",
   added: "تمت الإضافة",
   orderWhatsapp: "اطلبي على واتساب",
+  share: "مشاركة",
+  shareCopy: "نسخ الرابط",
+  linkCopied: "تم نسخ الرابط",
   freeReturns: "إرجاع مجاني خلال 7 أيام",
   perks: [
     "الدفع عند الاستلام",

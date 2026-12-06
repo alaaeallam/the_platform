@@ -21,6 +21,9 @@ const en = {
   addToBag: "Add to bag",
   added: "Added to bag",
   orderWhatsapp: "Order on WhatsApp",
+  share: "Share",
+  shareCopy: "Copy link",
+  linkCopied: "Link copied",
   freeReturns: "Free returns in 7 days",
   perks: [
     "Cash on delivery — pay when it arrives",

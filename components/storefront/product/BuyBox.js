@@ -12,6 +12,7 @@ import { pickName, pickDescription } from "../i18n";
 import { productPricing } from "../ProductCard";
 import { useWhatsappHref } from "../useWhatsapp";
 import SizeGuideSheet from "./SizeGuideSheet";
+import ShareButtons from "./ShareButtons";
 import { PlusIcon, MinusIcon, WhatsappIcon } from "../ui/Icons";
 
 const PERK_COLORS = [c.yellow, c.sky, c.apricot];
@@ -187,6 +188,8 @@ export default function BuyBox({ product, variants, selectedVariant, setSelected
           {t.orderWhatsapp}
         </Box>
       )}
+
+      <ShareButtons title={name} />
 
       <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", border: `2px solid ${c.ink}`, gap: "2px", background: c.ink }}>
         {bz.perks.map((p, i) => (
