@@ -10,10 +10,7 @@ import { useSiteSettings } from "./useSiteSettings";
 import { whatsappHref as waHref } from "@/utils/phone";
 import GlassStrip from "./ui/GlassStrip";
 import { FacebookIcon, InstagramIcon, XIcon, WhatsappIcon } from "./ui/Icons";
-
-const FACEBOOK_URL = "https://www.facebook.com/berwaz.raniamaged";
-const INSTAGRAM_URL = "https://www.instagram.com/berwaz.rania/";
-const X_URL = "https://x.com/RaniaMaged18";
+import { FACEBOOK_URL, INSTAGRAM_URL, X_URL } from "./socialLinks";
 
 const colTitle = {
   fontSize: 13,
