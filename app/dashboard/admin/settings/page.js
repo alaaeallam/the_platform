@@ -7,6 +7,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { berwazColors } from "@/components/storefront/theme";
 import DashboardHeader from "@/components/dashboard/customer/DashboardHeader";
 import { uploadImageToCloudinary } from "@/utils/cloudinary";
+import { readInstapayQr } from "@/utils/instapayQr";
 
 function FieldCard({ label, hint, children }) {
   return (
@@ -141,6 +142,9 @@ const DEFAULTS = {
   delivery_fee: 70,
   free_delivery_threshold: 0,
   whatsapp_number: "",
+  instapay_handle: "",
+  instapay_link: "",
+  instapay_qr: "",
   cod_enabled: true,
   exchange_window_days: 7,
   hero_image: "",
@@ -198,6 +202,29 @@ export default function AdminSettingsPage() {
       ...v,
       delivery_zones: v.delivery_zones.filter((_, i) => i !== index),
     }));
+
+  const [uploadingQr, setUploadingQr] = useState(false);
+  // Uploading the InstaPay QR also reads the payment link + address out of it
+  const handleQrUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setUploadingQr(true);
+    try {
+      const found = await readInstapayQr(file);
+      const url = await uploadImageToCloudinary(file);
+      setValues((v) => ({
+        ...v,
+        instapay_qr: url,
+        ...(found && { instapay_link: found.link, ...(found.handle && { instapay_handle: found.handle }) }),
+      }));
+      if (!found) toast("Couldn't read a link from this QR — paste the InstaPay link by hand.");
+    } catch (err) {
+      toast.error("Upload failed");
+    } finally {
+      setUploadingQr(false);
+    }
+  };
 
   const handleHeroUpload = async (e) => {
     const file = e.target.files?.[0];
@@ -278,6 +305,47 @@ export default function AdminSettingsPage() {
 
         <FieldCard label={a.settings.whatsapp} hint={a.settingsHint.whatsapp}>
           <TextField value={values.whatsapp_number} onChange={(v) => set("whatsapp_number", v)} />
+        </FieldCard>
+
+        <FieldCard label={a.settings.instapayHandle} hint={a.settingsHint.instapayHandle}>
+          <TextField value={values.instapay_handle} onChange={(v) => set("instapay_handle", v)} />
+        </FieldCard>
+
+        <FieldCard label={a.settings.instapayLink} hint={a.settingsHint.instapayLink}>
+          <TextField value={values.instapay_link} onChange={(v) => set("instapay_link", v)} />
+        </FieldCard>
+
+        <FieldCard label={a.settings.instapayQr} hint={a.settingsHint.instapayQr}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <Box
+              sx={{
+                width: 96,
+                height: 96,
+                flex: "0 0 auto",
+                background: values.instapay_qr ? `#fff url(${values.instapay_qr}) center/contain no-repeat` : berwazColors.neutralSectionAlt,
+                border: `1px solid ${berwazColors.border}`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              {uploadingQr && <CircularProgress size={20} sx={{ color: berwazColors.accent }} />}
+            </Box>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: "8px", alignItems: "flex-start" }}>
+              <Box
+                component="label"
+                sx={{ height: 38, padding: "0 18px", border: `2px solid ${berwazColors.borderAlt}`, display: "inline-flex", alignItems: "center", fontSize: 12, color: berwazColors.ink, cursor: "pointer", "&:hover": { borderColor: berwazColors.borderStrong } }}
+              >
+                {values.instapay_qr ? a.hero.changePhoto : a.hero.uploadPhoto}
+                <Box component="input" type="file" accept="image/*" hidden onChange={handleQrUpload} />
+              </Box>
+              {values.instapay_qr && (
+                <Box component="button" type="button" onClick={() => set("instapay_qr", "")} sx={{ background: "none", border: 0, p: 0, fontSize: 12, color: berwazColors.muted, textDecoration: "underline", cursor: "pointer", fontFamily: "inherit" }}>
+                  ✕
+                </Box>
+              )}
+            </Box>
+          </Box>
         </FieldCard>
 
         <FieldCard label={a.settings.window} hint={a.settingsHint.window}>

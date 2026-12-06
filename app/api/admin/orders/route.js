@@ -6,6 +6,7 @@ import { authOptions } from "@/utils/authOptions";
 import dbConnect from "@/utils/dbConnect";
 
 import Order from "@/models/Order";
+import { withProofUrls } from "@/utils/paymentProof";
 import { createOrderFromItems } from "@/utils/createOrder";
 
 import "@/models/Product";
@@ -48,6 +49,7 @@ export async function GET() {
         createdAt: -1,
       })
       .lean();
+    withProofUrls(orders);
 
     return NextResponse.json({
       success: true,

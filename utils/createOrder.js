@@ -4,6 +4,7 @@ import ProductVariant from "@/models/ProductVariant";
 import Settings from "@/models/Settings";
 import { computeTotals } from "@/utils/cartTotals";
 import { evaluateCoupon, redeemCoupon, releaseCoupon } from "@/utils/coupons";
+import { uploadPaymentProof, deletePaymentProof } from "@/utils/paymentProof";
 
 // Shared by guest COD checkout and admin-created (WhatsApp/phone) orders —
 // both must re-validate prices/stock server-side and price delivery from
@@ -20,7 +21,8 @@ const clean = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
  * @param {boolean} [opts.requireActive=true] only published products can be
  *   ordered (store checkout). Admin-created orders pass false.
  */
-export async function createOrderFromItems({ items, shipping: rawShipping, userId, requireActive = true, couponCode }) {
+export async function createOrderFromItems({ items, shipping: rawShipping, userId, requireActive = true, couponCode, paymentMethod, paymentProof }) {
+  const payment_method = paymentMethod === "instapay" ? "instapay" : "cod";
   if (!Array.isArray(items) || !items.length) {
     throw new Error("Cart is empty");
   }
@@ -60,7 +62,7 @@ export async function createOrderFromItems({ items, shipping: rawShipping, userI
     if (line.variantId) {
       const variant = await ProductVariant.findById(line.variantId);
       if (!variant || String(variant.product) !== String(line.productId)) {
-        throw new Error(`Product variant not found (${line.variantId})`);
+        throw new Error(`${line.name || "A piece in your bag"} is no longer available — please remove it from your bag`);
       }
       if (requireActive) {
         const parent = await Product.findById(variant.product).select("status");
@@ -76,7 +78,7 @@ export async function createOrderFromItems({ items, shipping: rawShipping, userI
     } else {
       const product = await Product.findById(line.productId);
       if (!product) {
-        throw new Error(`Product not found (${line.productId})`);
+        throw new Error(`${line.name || "A piece in your bag"} is no longer available — please remove it from your bag`);
       }
       if (requireActive && product.status !== "active") {
         throw new Error(`${product.name || "An item"} is no longer available`);
@@ -102,6 +104,60 @@ export async function createOrderFromItems({ items, shipping: rawShipping, userI
     priced.push({ price: finalPrice, qty });
   }
 
+  // InstaPay: the transfer screenshot is required and uploaded (privately)
+  // before any stock is reserved; it's deleted again if the order fails.
+  let proof = null;
+  if (payment_method === "instapay") {
+    const s = await Settings.get();
+    if (!s.instapay_handle && !s.instapay_qr && !s.instapay_link) {
+      throw new Error("InstaPay isn't available right now — please choose cash on delivery");
+    }
+    proof = await uploadPaymentProof(paymentProof);
+  }
+
+  // Reserve stock atomically before anything else is written: the
+  // conditional update only succeeds while enough is left, so two shoppers
+  // can't both buy the last one. Released again if any later step fails.
+  const reserved = [];
+  const releaseStock = async () => {
+    if (proof) await deletePaymentProof(proof);
+    for (const r of reserved) {
+      if (r.variant) {
+        await ProductVariant.updateOne({ _id: r.variant }, { $inc: { stock: r.qty } }).catch((err) => console.error("Failed to release stock", r, err));
+      } else {
+        await Product.updateOne({ _id: r.product }, { $inc: { qty: r.qty }, $set: { in_stock: true } }).catch((err) => console.error("Failed to release stock", r, err));
+      }
+    }
+  };
+  for (let i = 0; i < orderItems.length; i++) {
+    const item = orderItems[i];
+    const label = items[i]?.name || "an item";
+    if (item.variant) {
+      const res = await ProductVariant.updateOne(
+        { _id: item.variant, stock: { $gte: item.quantity } },
+        { $inc: { stock: -item.quantity } },
+      );
+      if (!res.modifiedCount) {
+        await releaseStock();
+        throw new Error(`Not enough stock for ${label}`);
+      }
+      reserved.push({ variant: item.variant, qty: item.quantity });
+    } else {
+      const product = await Product.findById(item.product).select("manage_stock qty name");
+      if (!product?.manage_stock || typeof product.qty !== "number") continue;
+      const res = await Product.updateOne(
+        { _id: item.product, qty: { $gte: item.quantity } },
+        { $inc: { qty: -item.quantity } },
+      );
+      if (!res.modifiedCount) {
+        await releaseStock();
+        throw new Error(`Not enough stock for ${product.name || label}`);
+      }
+      reserved.push({ product: item.product, qty: item.quantity });
+      await Product.updateOne({ _id: item.product, qty: { $lte: 0 } }, { $set: { in_stock: false } });
+    }
+  }
+
   const settings = await Settings.get();
 
   // Look up the delivery fee for the submitted area server-side; fall back
@@ -122,9 +178,20 @@ export async function createOrderFromItems({ items, shipping: rawShipping, userI
   let coupon = null;
   let discount = 0;
   if (typeof couponCode === "string" && couponCode.trim()) {
-    ({ coupon, discount } = await evaluateCoupon({ code: couponCode, subtotal, userId }));
-    const ok = await redeemCoupon(coupon, userId);
-    if (!ok) throw new Error("This coupon has reached its usage limit");
+    try {
+      ({ coupon, discount } = await evaluateCoupon({ code: couponCode, subtotal, userId }));
+    } catch (err) {
+      await releaseStock();
+      throw err;
+    }
+    const ok = await redeemCoupon(coupon, userId).catch(async (err) => {
+      await releaseStock();
+      throw err;
+    });
+    if (!ok) {
+      await releaseStock();
+      throw new Error("This coupon has reached its usage limit");
+    }
   }
   const total = Math.max(0, totalBeforeDiscount - discount);
 
@@ -147,23 +214,16 @@ export async function createOrderFromItems({ items, shipping: rawShipping, userI
       city: shipping.city,
       address: shipping.address,
     },
-    payment_method: "cod",
+    payment_method,
+    payment_proof: proof || undefined,
     payment_status: "pending",
     order_status: "pending",
     order_number: orderNumber,
     });
   } catch (err) {
     if (coupon) await releaseCoupon(coupon, userId).catch(() => {});
+    await releaseStock();
     throw err;
-  }
-
-  // Update stock (only for line items that reference a real variant).
-  for (const item of orderItems) {
-    if (item.variant) {
-      await ProductVariant.findByIdAndUpdate(item.variant, {
-        $inc: { stock: -item.quantity },
-      });
-    }
   }
 
   return { order, orderNumber, total };

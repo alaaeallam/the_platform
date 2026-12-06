@@ -12,6 +12,7 @@ import { useSiteSettings } from "@/components/storefront/useSiteSettings";
 import { clearCart } from "@/slice/guestCartSlice";
 import CheckoutForm from "@/components/storefront/checkout/CheckoutForm";
 import CouponBox from "@/components/storefront/checkout/CouponBox";
+import InstapayPanel from "@/components/storefront/checkout/InstapayPanel";
 import { CheckoutHead, CheckoutLayout, SummaryCard } from "@/components/storefront/checkout/ui";
 import { ArrowIcon } from "@/components/storefront/ui/Icons";
 
@@ -19,7 +20,11 @@ export default function CheckoutPage() {
   const dispatch = useDispatch();
   const { t } = useLocale();
   const items = useSelector((state) => state.guestCart.items);
-  const { deliveryFee, deliveryZones, freeDeliveryThreshold } = useSiteSettings();
+  const { deliveryFee, deliveryZones, freeDeliveryThreshold, instapayHandle, instapayQr, instapayLink } = useSiteSettings();
+  const instapayOn = !!(instapayHandle || instapayQr || instapayLink);
+  const [pay, setPay] = useState("cod");
+  const [proof, setProof] = useState(null); // { data, name }
+  const [proofError, setProofError] = useState("");
 
   const [values, setValues] = useState({ name: "", phone: "", city: "", address: "" });
 
@@ -88,7 +93,9 @@ export default function CheckoutPage() {
       if (!values[key]?.trim()) nextErrors[key] = true;
     }
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    const needProof = pay === "instapay" && !proof;
+    if (needProof) setProofError("need");
+    if (Object.keys(nextErrors).length > 0 || needProof) return;
     if (!items.length) {
       setPlaceError(t.bagEmpty);
       return;
@@ -110,6 +117,8 @@ export default function CheckoutPage() {
           })),
           shipping: values,
           couponCode: coupon?.code || undefined,
+          payment_method: pay,
+          payment_proof: pay === "instapay" ? proof?.data : undefined,
         }),
       });
       const data = await res.json();
@@ -119,7 +128,7 @@ export default function CheckoutPage() {
         return;
       }
       dispatch(clearCart());
-      setDone({ orderNumber: data.orderNumber });
+      setDone({ orderNumber: data.orderNumber, pay });
       window.scrollTo({ top: 0 });
     } catch (err) {
       setPlaceError("Something went wrong");
@@ -137,7 +146,7 @@ export default function CheckoutPage() {
             ✓
           </Box>
           <Box component="h2" sx={{ ...ui.h2, fontSize: { xs: 36, md: 48 } }}>Your order is in.</Box>
-          <Box component="p" sx={{ m: 0, fontSize: 17, color: c.body, maxWidth: 460, lineHeight: 1.6 }}>{t.thanksBody}</Box>
+          <Box component="p" sx={{ m: 0, fontSize: 17, color: c.body, maxWidth: 460, lineHeight: 1.6 }}>{done.pay === "instapay" ? t.thanksInstapay : t.thanksBody}</Box>
           {done.orderNumber && (
             <Box sx={{ border: `2px solid ${c.ink}`, background: c.white, px: "20px", py: "12px" }}>
               <Box component="span" sx={{ ...ui.eyebrow }}>Order number</Box>
@@ -176,17 +185,45 @@ export default function CheckoutPage() {
                 <Box component="span" sx={{ fontFamily: displayFont, fontSize: 32, color: c.teal, lineHeight: 1 }}>2</Box>
                 <Box component="h2" sx={{ m: 0, fontFamily: displayFont, fontWeight: 400, fontSize: { xs: 30, md: 36 }, lineHeight: 1 }}>Payment</Box>
               </Box>
-              <Box role="radiogroup" aria-label="Payment method">
-                <Box role="radio" aria-checked="true" sx={{ display: "flex", gap: "14px", alignItems: "flex-start", border: `2px solid ${c.ink}`, background: c.white, p: "18px", boxShadow: `4px 4px 0 ${c.ink}` }}>
-                  <Box sx={{ width: 22, height: 22, borderRadius: "50%", border: `2px solid ${c.ink}`, display: "grid", placeItems: "center", flex: "0 0 auto", mt: "2px" }}>
-                    <Box sx={{ width: 10, height: 10, borderRadius: "50%", background: c.ink }} />
-                  </Box>
-                  <Box>
-                    <Box sx={{ fontWeight: 700, fontSize: 16 }}>{t.codTitle}</Box>
-                    <Box sx={{ fontSize: 15, color: c.body, lineHeight: 1.55, mt: "4px" }}>{t.codBody}</Box>
-                  </Box>
-                </Box>
+              <Box role="radiogroup" aria-label="Payment method" sx={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                {[
+                  { k: "cod", title: t.codTitle, body: t.codBody },
+                  ...(instapayOn ? [{ k: "instapay", title: t.instapayTitle, body: t.instapayBody }] : []),
+                ].map((o) => {
+                  const on = pay === o.k;
+                  return (
+                    <Box
+                      key={o.k}
+                      role="radio"
+                      aria-checked={on}
+                      tabIndex={0}
+                      onClick={() => setPay(o.k)}
+                      onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); setPay(o.k); } }}
+                      sx={{ display: "flex", gap: "14px", alignItems: "flex-start", border: `2px solid ${c.ink}`, background: c.white, p: "18px", cursor: "pointer", boxShadow: on ? `4px 4px 0 ${c.ink}` : "none", outline: "none", "&:focus-visible": { boxShadow: `4px 4px 0 ${c.yellow}` } }}
+                    >
+                      <Box sx={{ width: 22, height: 22, borderRadius: "50%", border: `2px solid ${c.ink}`, display: "grid", placeItems: "center", flex: "0 0 auto", mt: "2px" }}>
+                        {on && <Box sx={{ width: 10, height: 10, borderRadius: "50%", background: c.ink }} />}
+                      </Box>
+                      <Box>
+                        <Box sx={{ fontWeight: 700, fontSize: 16 }}>{o.title}</Box>
+                        <Box sx={{ fontSize: 15, color: c.body, lineHeight: 1.55, mt: "4px" }}>{o.body}</Box>
+                      </Box>
+                    </Box>
+                  );
+                })}
               </Box>
+              {pay === "instapay" && instapayOn && (
+                <InstapayPanel
+                  t={t}
+                  total={total}
+                  handle={instapayHandle}
+                  qr={instapayQr}
+                  link={instapayLink}
+                  proof={proof}
+                  error={proofError}
+                  onProof={(p, err) => { if (p) setProof(p); setProofError(err || ""); }}
+                />
+              )}
             </Box>
           </Box>
         }

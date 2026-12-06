@@ -74,11 +74,12 @@ const orderSchema = new mongoose.Schema(
       discount_amount: Number,
     },
 
-    // 🔥 PAYMENT — cash on delivery; "card" only on legacy Stripe orders migrated from the old site
+    // 🔥 PAYMENT — cash on delivery or InstaPay (customer uploads a transfer
+    // screenshot, admin approves it); "card" only on legacy Stripe orders
     payment_method: {
       type: String,
 
-      enum: ["cod", "card"],
+      enum: ["cod", "instapay", "card"],
 
       default: "cod",
     },
@@ -90,6 +91,14 @@ const orderSchema = new mongoose.Schema(
 
       default: "pending",
     },
+
+    // InstaPay transfer screenshot — a private Cloudinary asset (see utils/paymentProof.js)
+    payment_proof: {
+      public_id: String,
+      format: String,
+      uploaded_at: Date,
+    },
+    payment_reviewed_at: Date,
 
     // 🔥 ORDER STATUS
     order_status: {

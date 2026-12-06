@@ -155,8 +155,16 @@ export default function TrackOrder() {
                     <span>Total</span><span>{formatMoney(o.total_amount)}</span>
                   </Box>
                   <Box sx={{ fontSize: 13, color: c.muted }}>
-                    {o.payment_method === "cod" ? "Cash on delivery" : "Paid by card"}
-                    {o.payment_status === "paid" ? " · paid" : ""}
+                    {o.payment_method === "cod"
+                      ? "Cash on delivery"
+                      : o.payment_method === "instapay"
+                        ? o.payment_status === "paid"
+                          ? "InstaPay · payment received"
+                          : o.payment_status === "failed"
+                            ? "InstaPay · payment not received"
+                            : "InstaPay · payment being checked"
+                        : "Paid by card"}
+                    {o.payment_status === "paid" && o.payment_method === "cod" ? " · paid" : ""}
                   </Box>
                 </Box>
               </Box>

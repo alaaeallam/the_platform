@@ -31,6 +31,14 @@ const settingsSchema = new mongoose.Schema(
 
     whatsapp_number: { type: String, default: "" },
 
+    // InstaPay — shown at checkout. Customers pay to this address (or scan the
+    // QR, or tap the link to open the InstaPay app with it filled in), then
+    // attach a screenshot that the admin approves. Clear handle, QR and link
+    // to hide InstaPay at checkout.
+    instapay_handle: { type: String, default: "raniamaged80@instapay" },
+    instapay_qr: { type: String, default: "/brand/instapay-qr.jpg" },
+    instapay_link: { type: String, default: "https://ipn.eg/C/Q/raniamaged80/instapay?ISIGN=23052602MEQCIBP/MnwumYotpqHNR7TFNh/ARYva/cG+zjlsVqKOTamgAiB1ScrJdiJE03cxlyEGqVRej/VnxjibC+VP1Kf22tqn2g==" },
+
     // Persisted for future use — not wired into any live gating in this
     // pass (there's no other payment method to fall back to yet).
     cod_enabled: { type: Boolean, default: true },

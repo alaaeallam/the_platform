@@ -137,8 +137,23 @@ export default function OrderDetailsPage() {
           </Typography>
         )}
 
+        <Typography variant="body2" sx={{ color: "text.secondary" }}>
+          {order?.payment_method === "instapay" ? "InstaPay" : order?.payment_method === "card" ? "Card" : "Cash on delivery"}
+          {" · "}
+          {order?.payment_status === "paid" ? "Paid" : order?.payment_status === "failed" ? "Not paid" : "Payment pending"}
+        </Typography>
+
         <Box sx={orderDetailsStyles.statusBadge}>{order?.order_status}</Box>
       </Box>
+
+      {order?.payment_proof_url && (
+        <Box sx={orderDetailsStyles.card}>
+          <Typography sx={orderDetailsStyles.sectionTitle}>InstaPay screenshot</Typography>
+          <a href={order.payment_proof_url} target="_blank" rel="noopener noreferrer">
+            <img src={order.payment_proof_url} alt="Payment screenshot" style={{ maxWidth: 320, width: "100%", display: "block", border: "1px solid #D9D1C4" }} />
+          </a>
+        </Box>
+      )}
 
       {/* SHIPPING ADDRESS */}
 

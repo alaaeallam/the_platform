@@ -76,11 +76,32 @@ export default function AdminOrders() {
         body: JSON.stringify({ order_status: next }),
       });
       const data = await res.json();
-      if (!data.success) throw new Error();
+      if (!data.success) throw new Error(data.message);
       toast.success(`${a.status[LABEL_KEY[next]]} · #${order.order_number}`);
       dispatch(fetchAdminOrders());
-    } catch {
-      toast.error(a.emptyBody);
+    } catch (err) {
+      toast.error(err?.message || a.emptyBody);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  // InstaPay: approve or reject the transfer screenshot
+  const review = async (order, decision) => {
+    if (decision === "reject" && !window.confirm(a.pay.confirmReject)) return;
+    setBusyId(order._id);
+    try {
+      const res = await fetch(`${process.env.API}/admin/orders/${order._id}/payment`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ decision }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      toast.success(`${decision === "approve" ? a.pay.approved : a.pay.rejected} · #${order.order_number}`);
+      dispatch(fetchAdminOrders());
+    } catch (err) {
+      toast.error(err?.message || a.emptyBody);
     } finally {
       setBusyId(null);
     }
@@ -210,7 +231,9 @@ export default function AdminOrders() {
       <Box sx={{ paddingTop: "22px", display: "flex", flexDirection: "column", gap: "14px" }}>
         {rows.map((order) => {
           const st = STATUS_STYLE[order.order_status] || STATUS_STYLE.pending;
-          const next = ADVANCE_NEXT[order.order_status];
+          const instapay = order.payment_method === "instapay";
+          const toReview = instapay && order.payment_status === "pending" && order.order_status !== "cancelled";
+          const next = toReview ? null : ADVANCE_NEXT[order.order_status];
           const phoneHref = callHref(order);
           return (
             <Box key={order._id} sx={{ border: `2px solid ${berwazColors.ink}`, borderRadius: 0, background: "#FFFFFF", padding: "18px" }}>
@@ -275,6 +298,32 @@ export default function AdminOrders() {
                 })}
               </Box>
 
+              {instapay && (
+                <Box sx={{ marginTop: "14px", padding: "12px", background: toReview ? "#FFF4CC" : "#F7F2EA", border: `2px solid ${toReview ? "#F2C230" : berwazColors.border}`, display: "flex", gap: "14px", alignItems: "center" }}>
+                  {order.payment_proof_url && (
+                    <a href={order.payment_proof_url} target="_blank" rel="noopener noreferrer" title={a.pay.screenshot} style={{ flex: "0 0 auto" }}>
+                      <img src={order.payment_proof_url} alt={a.pay.screenshot} style={{ width: 64, height: 96, objectFit: "cover", display: "block", border: `1px solid ${berwazColors.border}` }} />
+                    </a>
+                  )}
+                  <Box sx={{ display: "flex", flexDirection: "column", gap: "4px", minWidth: 0 }}>
+                    <Typography sx={{ fontSize: 13, fontWeight: 700, color: berwazColors.ink }}>
+                      {order.payment_status === "paid" ? a.pay.paid : order.payment_status === "failed" ? a.pay.failed : a.pay.check}
+                    </Typography>
+                    <Typography sx={{ fontSize: 12, color: berwazColors.muted }}>
+                      {formatMoney(order.total_amount)}
+                      {order.payment_proof_url ? (
+                        <>
+                          {" · "}
+                          <a href={order.payment_proof_url} target="_blank" rel="noopener noreferrer" style={{ color: berwazColors.ink }}>{a.pay.screenshot}</a>
+                        </>
+                      ) : (
+                        ` · ${a.pay.noScreenshot}`
+                      )}
+                    </Typography>
+                  </Box>
+                </Box>
+              )}
+
               <Box
                 sx={{
                   paddingTop: "16px",
@@ -288,9 +337,30 @@ export default function AdminOrders() {
                 }}
               >
                 <Typography sx={{ fontSize: 12, fontWeight: 400, color: berwazColors.mutedAlt, lineHeight: 1.5 }}>
-                  {a.notes[order.order_status]}
+                  {instapay && order.order_status === "pending" ? a.pay.tag : a.notes[order.order_status]}
+                  {instapay && order.order_status !== "pending" ? ` · ${a.pay.tag}` : ""}
                 </Typography>
-                <Box sx={{ display: "flex", gap: "10px" }}>
+                <Box sx={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                  {toReview && (
+                    <>
+                      <Box
+                        component="button"
+                        disabled={busyId === order._id}
+                        onClick={() => review(order, "approve")}
+                        sx={{ flex: { xs: "1 1 0", sm: "0 0 auto" }, height: 42, padding: "0 20px", borderRadius: 0, border: "none", background: berwazColors.accent, color: berwazColors.paper, fontWeight: 700, fontSize: 12.5, whiteSpace: "nowrap", cursor: "pointer", fontFamily: "inherit", opacity: busyId === order._id ? 0.6 : 1, "&:hover": { background: berwazColors.accentHover } }}
+                      >
+                        {a.pay.approve}
+                      </Box>
+                      <Box
+                        component="button"
+                        disabled={busyId === order._id}
+                        onClick={() => review(order, "reject")}
+                        sx={{ flex: { xs: "1 1 0", sm: "0 0 auto" }, height: 42, padding: "0 20px", borderRadius: 0, border: `2px solid ${berwazColors.magenta}`, background: "transparent", color: berwazColors.magenta, fontWeight: 700, fontSize: 12.5, whiteSpace: "nowrap", cursor: "pointer", fontFamily: "inherit", opacity: busyId === order._id ? 0.6 : 1 }}
+                      >
+                        {a.pay.reject}
+                      </Box>
+                    </>
+                  )}
                   {next && (
                     <Box
                       component="button"

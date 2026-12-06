@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import dbConnect from "@/utils/dbConnect";
 
 import Order from "@/models/Order";
+import { withProofUrls } from "@/utils/paymentProof";
 
 import "@/models/Product";
 
@@ -55,6 +56,7 @@ export async function GET(
         })
 
         .lean();
+    withProofUrls([order]);
 
     return NextResponse.json({
       success: true,
@@ -95,6 +97,17 @@ export async function PUT(
     const {
       order_status,
     } = body;
+
+    // InstaPay orders can't be confirmed/shipped until the transfer is approved
+    if (["processing", "shipped", "delivered"].includes(order_status)) {
+      const existing = await Order.findById(orderId).select("payment_method payment_status").lean();
+      if (existing?.payment_method === "instapay" && existing.payment_status !== "paid") {
+        return NextResponse.json(
+          { success: false, message: "Approve the InstaPay payment first." },
+          { status: 409 }
+        );
+      }
+    }
 
     // 🔥 UPDATE
     const order =

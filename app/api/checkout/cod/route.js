@@ -22,6 +22,8 @@ export async function POST(req) {
       shipping,
       userId: session?.user?._id,
       couponCode: typeof body?.couponCode === "string" ? body.couponCode : undefined,
+      paymentMethod: body?.payment_method,
+      paymentProof: body?.payment_proof,
     });
 
     // Alert admins (push notification) after the response is sent,
@@ -30,7 +32,9 @@ export async function POST(req) {
     const city = String(shipping?.city || "").trim();
     after(() =>
       notifyAdmins({
-        title: `New order · ${formatMoney(total)}`,
+        title: body?.payment_method === "instapay"
+          ? `InstaPay order · ${formatMoney(total)} — check the payment`
+          : `New order · ${formatMoney(total)}`,
         body: `${customer}${city ? ` · ${city}` : ""} — #${orderNumber}`,
         url: "/dashboard/admin/orders",
         tag: `order-${orderNumber}`,
