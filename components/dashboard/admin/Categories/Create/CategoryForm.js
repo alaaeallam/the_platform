@@ -366,6 +366,7 @@ export default function CategoryForm({
     filterAttributes: [],
   });
   const [preview, setPreview] = useState("");
+  const [uploading, setUploading] = useState(false);
   const [errors, setErrors] = useState({});
   const dispatch = useDispatch();
   const { list: attributes = [] } = useSelector((state) => state.attributes);
@@ -400,8 +401,9 @@ export default function CategoryForm({
         image: "",
         filterAttributes: [],
       });
-      setPreview("");
     }
+    // drop the previous category's preview so the right image shows
+    setPreview("");
     setErrors({});
   }, [selectedCategory]);
 
@@ -415,14 +417,17 @@ export default function CategoryForm({
   // ✅ Upload image to Cloudinary
   const handleImageChange = async (e) => {
     const file = e.target.files[0];
+    // reset so picking the same file again still fires onChange
+    e.target.value = "";
     if (!file) return;
 
     setPreview(URL.createObjectURL(file));
+    setUploading(true);
 
     try {
       const formDataImg = new FormData();
       formDataImg.append("file", file);
-      formDataImg.append("upload_preset", "ml_default");
+      formDataImg.append("upload_preset", process.env.NEXT_PUBLIC_CLOUDINARY_PRESET);
 
       const res = await fetch(
         `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`,
@@ -433,16 +438,29 @@ export default function CategoryForm({
       );
 
       const data = await res.json();
+      if (!res.ok || !data.secure_url) {
+        throw new Error(data?.error?.message || "Upload failed");
+      }
 
       setFormData((prev) => ({
         ...prev,
-        image: data.secure_url, // ✅ SAVE URL
+        image: data.secure_url,
       }));
 
-      toast.success("Image uploaded ✅");
-    } catch {
-      toast.error("Upload failed ❌");
+      toast.success("Image uploaded — click Update to save it");
+    } catch (err) {
+      console.error("category image upload failed", err);
+      // don't show a preview of an image that was never stored
+      setPreview("");
+      toast.error(`Image upload failed: ${err.message}`);
+    } finally {
+      setUploading(false);
     }
+  };
+
+  const handleRemoveImage = () => {
+    setPreview("");
+    setFormData((prev) => ({ ...prev, image: "" }));
   };
 
   const handleChange = (e) => {
@@ -523,6 +541,11 @@ export default function CategoryForm({
   const onSubmit = async (e) => {
     e.preventDefault();
 
+    if (uploading) {
+      toast.error("Please wait for the image to finish uploading");
+      return;
+    }
+
     if (!validateForm()) {
       toast.error("Please fix the errors in the form");
       return;
@@ -557,7 +580,10 @@ export default function CategoryForm({
           slug: "",
           parent_id: "",
           is_active: true,
+          image: "",
+          filterAttributes: [],
         });
+        setPreview("");
         if (onSave) onSave(result.data);
       } else {
         toast.error(result.error || "Something went wrong!");
@@ -576,7 +602,10 @@ export default function CategoryForm({
       slug: "",
       parent_id: "",
       is_active: true,
+      image: "",
+      filterAttributes: [],
     });
+    setPreview("");
     setErrors({});
     if (onSave) onSave(null);
   };
@@ -755,15 +784,18 @@ export default function CategoryForm({
                 borderRadius: 0,
               }}
             >
-              Upload Image
+              {uploading
+                ? "Uploading…"
+                : formData.image
+                  ? "Change Image"
+                  : "Upload Image"}
             </Button>
           </label>
 
-          {/* ✅ FIXED PREVIEW */}
-          {(preview || selectedCategory?.image) && (
+          {(preview || formData.image) && (
             <Box mt={2}>
               <img
-                src={preview || selectedCategory?.image}
+                src={preview || formData.image}
                 alt="preview"
                 style={{
                   width: "120px",
@@ -773,6 +805,17 @@ export default function CategoryForm({
                   border: "1px solid #eee",
                 }}
               />
+              <Box>
+                <Button
+                  size="small"
+                  color="error"
+                  onClick={handleRemoveImage}
+                  disabled={uploading}
+                  sx={{ textTransform: "none", px: 0 }}
+                >
+                  Remove image
+                </Button>
+              </Box>
             </Box>
           )}
         </Box>
@@ -850,7 +893,7 @@ export default function CategoryForm({
         />
 
         <Box sx={styles.actions}>
-          <FormButton type="submit" loading={loading}>
+          <FormButton type="submit" loading={loading} disabled={uploading}>
             {selectedCategory && selectedCategory._id ? "Update" : "Save"}
           </FormButton>
           {selectedCategory && selectedCategory._id && (

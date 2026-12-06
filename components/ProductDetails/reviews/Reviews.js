@@ -224,7 +224,7 @@ export default function Reviews({ product }) {
 
         formDataImg.append("file", file);
 
-        formDataImg.append("upload_preset", "ml_default");
+        formDataImg.append("upload_preset", process.env.NEXT_PUBLIC_CLOUDINARY_PRESET);
 
         // 🔥 CLOUDINARY URL
         const uploadUrl = isVideo

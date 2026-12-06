@@ -104,7 +104,7 @@ export default function EditBrandPage() {
     try {
       const formDataImg = new FormData();
       formDataImg.append("file", file);
-      formDataImg.append("upload_preset", "ml_default");
+      formDataImg.append("upload_preset", process.env.NEXT_PUBLIC_CLOUDINARY_PRESET);
 
       const res = await fetch(
         `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`,
