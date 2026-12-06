@@ -129,7 +129,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    py: 1.5,
+    py: { xs: 1, sm: 1.5 },
     borderBottom: "1px solid #f0f0f0",
     transition: "all 0.2s",
     "&:hover": {
@@ -146,12 +146,17 @@ const styles = {
   left: {
     display: "flex",
     alignItems: "center",
-    gap: 1,
+    gap: { xs: 0.5, sm: 1 },
     flex: 1,
+    minWidth: 0,
   },
   dragIcon: {
+    display: "flex",
+    flexShrink: 0,
     cursor: "grab",
     color: "#999",
+    // let a finger drag the handle instead of scrolling the page
+    touchAction: "none",
     "&:active": {
       cursor: "grabbing",
     },
@@ -159,11 +164,16 @@ const styles = {
   folderIcon: {
     color: "#ffa000",
     fontSize: 20,
+    flexShrink: 0,
   },
   name: {
     fontSize: "0.95rem",
     fontWeight: 500,
     color: "#333",
+    flex: 1,
+    minWidth: 0,
+    overflowWrap: "anywhere",
+    lineHeight: 1.3,
   },
   subcategoryBadge: {
     fontSize: "0.7rem",
@@ -173,11 +183,15 @@ const styles = {
     py: 0.5,
     borderRadius: 1,
     ml: 1,
+    flexShrink: 0,
+    // indentation already shows nesting on narrow screens
+    display: { xs: "none", sm: "block" },
   },
   actions: {
     display: "flex",
-    gap: 0.5,
-    mr: 2,
+    flexShrink: 0,
+    gap: { xs: 0, sm: 0.5 },
+    mr: { xs: 0.5, sm: 2 },
   },
   actionIcon: {
     "&:hover": {

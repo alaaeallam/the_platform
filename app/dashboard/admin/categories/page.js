@@ -6,7 +6,7 @@ import CreateCategory from "@/components/dashboard/admin/Categories/Create/Creat
 export default function Page() {
   return (
           <Suspense fallback={<div>Loading...</div>}>
-    <Box p={2}>
+    <Box p={{ xs: 0, sm: 2 }}>
       <CreateCategory />
     </Box>
     </Suspense>

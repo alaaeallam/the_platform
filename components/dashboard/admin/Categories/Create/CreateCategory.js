@@ -128,7 +128,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Grid, Box, Typography, Button } from "@mui/material";
 import { Toaster, toast } from "react-hot-toast";
 import CategoryTree from "./CategoryAccordion";
@@ -136,25 +136,27 @@ import CategoryForm from "./CategoryForm";
 
 const styles = {
   page: {
-    p: 3,
+    p: { xs: 1.5, sm: 3 },
     bgcolor: "#f5f5f5",
     minHeight: "100vh",
   },
   header: {
     display: "flex",
+    flexWrap: "wrap",
+    gap: 1.5,
     justifyContent: "space-between",
     alignItems: "center",
-    mb: 3,
+    mb: { xs: 2, sm: 3 },
   },
   title: {
-    fontSize: "1.5rem",
+    fontSize: { xs: "1.25rem", sm: "1.5rem" },
     fontWeight: 600,
     color: "#333",
   },
   card: {
     bgcolor: "#ffffff",
     borderRadius: 2,
-    p: 3,
+    p: { xs: 1.5, sm: 3 },
     boxShadow: "0 1px 3px rgba(0,0,0,0.12)",
   },
   cardTitle: {
@@ -171,6 +173,16 @@ export default function CategoryPage() {
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [loading, setLoading] = useState(true);
+  const formRef = useRef(null);
+
+  // On phones the form sits below the whole list, so tapping edit/add
+  // looked like it did nothing — bring the form into view.
+  useEffect(() => {
+    if (!selectedCategory || !formRef.current) return;
+    if (window.matchMedia("(max-width: 899px)").matches) {
+      formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [selectedCategory]);
 
   const fetchCategories = async () => {
     setLoading(true);
@@ -232,7 +244,7 @@ export default function CategoryPage() {
         </Grid>
 
         <Grid size={{ xs: 12, md: 7 }}>
-          <Box sx={styles.card}>
+          <Box ref={formRef} sx={{ ...styles.card, scrollMarginTop: 72 }}>
             <CategoryForm 
               selectedCategory={selectedCategory}
               onSave={handleSaveCategory}

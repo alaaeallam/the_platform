@@ -65,7 +65,7 @@ export default function SortableRow({
           ...styles.row,
           ...(level > 0 && styles.child),
           ...(isDragging && styles.dragging),
-          pl: 2 + level * 3,
+          pl: { xs: 0.5 + level * 2, sm: 2 + level * 3 },
           cursor: "grab",
         }}
       >
@@ -73,6 +73,7 @@ export default function SortableRow({
           {hasChildren ? (
             <IconButton
               size="small"
+              sx={{ flexShrink: 0, p: { xs: 0.25, sm: 0.5 } }}
               onClick={() =>
                 setOpenMap((prev) => ({
                   ...prev,
@@ -83,7 +84,7 @@ export default function SortableRow({
               {isOpen ? <ExpandMoreIcon /> : <ChevronRightIcon />}
             </IconButton>
           ) : (
-            <Box sx={{ width: 30 }} />
+            <Box sx={{ width: { xs: 4, sm: 30 }, flexShrink: 0 }} />
           )}
 
           <Box sx={styles.dragIcon} {...attributes} {...listeners}>
@@ -110,6 +111,7 @@ export default function SortableRow({
                 size="small"
                 onClick={() => onAddSubcategory(item)}
                 sx={styles.actionIcon}
+                aria-label={`Add subcategory to ${item.name}`}
               >
                 <AddIcon fontSize="small" />
               </IconButton>
@@ -119,6 +121,7 @@ export default function SortableRow({
               size="small"
               onClick={() => onEdit(item)}
               sx={styles.actionIcon}
+              aria-label={`Edit ${item.name}`}
             >
               <EditIcon fontSize="small" />
             </IconButton>
@@ -127,6 +130,7 @@ export default function SortableRow({
               size="small"
               onClick={() => onDelete(item)}
               sx={styles.actionIcon}
+              aria-label={`Delete ${item.name}`}
             >
               <DeleteIcon fontSize="small" />
             </IconButton>
