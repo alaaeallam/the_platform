@@ -48,23 +48,22 @@ const ProductForm = ({ formData, setFormData, onSubmit, isEdit = false }) => {
   const [shortDesc, setShortDesc] = useState("");
   const [description, setDescription] = useState("");
 
+  // ================= PREFILL FOR EDIT =================
+  // Once per loaded product — re-running on every formData change would
+  // overwrite attributes / descriptions the admin is still editing.
+  const loadedId = formData._id;
   useEffect(() => {
-    if (formData.attributes) {
+    if (isEdit && loadedId) {
       setAttributeData({
-        attributeIds: formData.attributes,
+        attributeIds: formData.attributes || [],
         selectedAttributes: formData.attributeValues || {},
         customAttributes: formData.customAttributes || {},
       });
-    }
-  }, [formData]);
-
-  // ================= PREFILL FOR EDIT =================
-  useEffect(() => {
-    if (isEdit && formData) {
       setShortDesc(formData.short_description || "");
       setDescription(formData.description || "");
     }
-  }, [isEdit, formData]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isEdit, loadedId]);
 
   // ================= HANDLE INPUT =================
   const handleField = (name) => (e) => {

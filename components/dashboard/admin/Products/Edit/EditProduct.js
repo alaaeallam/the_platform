@@ -51,6 +51,7 @@ export default function EditProductPage() {
   useEffect(() => {
     if (current) {
       setFormData({
+        _id: current._id,
         name: current.name || "",
         price: current.price || "",
         special_price: current.special_price || "",
