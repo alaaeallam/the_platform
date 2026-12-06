@@ -79,6 +79,8 @@ export default function OrderDetailsPage() {
 
       if (data.success) {
         toast.success("Order updated");
+      } else {
+        toast.error(data.message || "Failed to update");
       }
     } catch (error) {
       toast.error("Failed to update");

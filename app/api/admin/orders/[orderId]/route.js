@@ -5,6 +5,7 @@ import dbConnect from "@/utils/dbConnect";
 
 import Order from "@/models/Order";
 import { withProofUrls } from "@/utils/paymentProof";
+import { restockItems } from "@/utils/orderStock";
 
 import "@/models/Product";
 
@@ -98,30 +99,54 @@ export async function PUT(
       order_status,
     } = body;
 
-    // InstaPay orders can't be confirmed/shipped until the transfer is approved
-    if (["processing", "shipped", "delivered"].includes(order_status)) {
-      const existing = await Order.findById(orderId).select("payment_method payment_status").lean();
-      if (existing?.payment_method === "instapay" && existing.payment_status !== "paid") {
-        return NextResponse.json(
-          { success: false, message: "Approve the InstaPay payment first." },
-          { status: 409 }
-        );
-      }
+    const STATUSES = ["pending", "processing", "shipped", "delivered", "cancelled"];
+    if (!STATUSES.includes(order_status)) {
+      return NextResponse.json({ success: false, message: "Unknown order status" }, { status: 400 });
     }
 
-    // 🔥 UPDATE
-    const order =
-      await Order.findByIdAndUpdate(
-        orderId,
-
-        {
-          order_status,
-        },
-
-        {
-          new: true,
-        }
+    const current = await Order.findById(orderId).select("order_status payment_method payment_status items").lean();
+    if (!current) {
+      return NextResponse.json({ success: false, message: "Order not found" }, { status: 404 });
+    }
+    if (current.order_status === order_status) {
+      return NextResponse.json({ success: true, order: current });
+    }
+    // Its items went back on sale when it was cancelled — reopening could
+    // sell them twice. Create a new order instead.
+    if (current.order_status === "cancelled") {
+      return NextResponse.json(
+        { success: false, message: "A cancelled order can't be reopened — create a new order instead." },
+        { status: 409 }
       );
+    }
+    // InstaPay orders can't be confirmed/shipped until the transfer is approved
+    if (
+      ["processing", "shipped", "delivered"].includes(order_status) &&
+      current.payment_method === "instapay" &&
+      current.payment_status !== "paid"
+    ) {
+      return NextResponse.json(
+        { success: false, message: "Approve the InstaPay payment first." },
+        { status: 409 }
+      );
+    }
+
+    // Only applies if nobody changed the order meanwhile, so a cancel
+    // can't restock twice.
+    const order = await Order.findOneAndUpdate(
+      { _id: orderId, order_status: current.order_status },
+      { order_status },
+      { returnDocument: "after" }
+    );
+    if (!order) {
+      return NextResponse.json(
+        { success: false, message: "This order just changed — reload the page" },
+        { status: 409 }
+      );
+    }
+    if (order_status === "cancelled") {
+      await restockItems(current.items).catch((err) => console.error("restock after cancel failed", orderId, err));
+    }
 
     return NextResponse.json({
       success: true,
